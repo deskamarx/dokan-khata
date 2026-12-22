@@ -1,0 +1,18 @@
+#afab{position:fixed;right:18px;bottom:22px;width:54px;height:54px;border-radius:50%;background:var(--blue);color:#fff;font-size:23px;z-index:15;box-shadow:var(--shadow)}
+#apanel{display:none;position:fixed;right:18px;bottom:86px;width:min(390px,calc(100% - 24px));height:min(560px,75vh);background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 60px #0003;z-index:30;flex-direction:column}
+#apanel.show{display:flex}.ahead,.ain{display:flex;gap:8px;padding:10px;align-items:center}.ahead b{flex:1}
+#alog{flex:1;overflow:auto;padding:10px}.amsg{background:#f1f4fa;border-radius:12px;padding:9px 12px;margin:0 30px 8px 0}.amsg.me{background:var(--blue2);margin:0 0 8px 40px}
+.ain input{flex:1;min-width:0;padding:10px;border:1px solid var(--line);border-radius:10px}#amic.on{background:var(--red)}
+#abill,#aclose,#afull{display:none}.posproduct{position:relative}
+.posproduct[data-q]:not([data-q=""])::after{content:attr(data-q);position:absolute;top:4px;right:4px;background:var(--blue);color:#fff;border-radius:20px;min-width:24px;padding:2px 6px;font-weight:800;text-align:center}
+@media(max-width:760px){
+#afab{bottom:calc(78px + env(safe-area-inset-bottom))}#apanel{right:12px;bottom:140px;height:62vh}
+.toast{top:12px;bottom:auto}
+#aclose,#afull{display:block}#afull{margin-top:10px}
+.posbill{display:none}body.billopen .posbill{display:block;position:fixed;inset:8vh 0 0;z-index:25;overflow:auto;border-radius:22px 22px 0 0;box-shadow:0 0 0 100vmax #1018288c;padding-bottom:30px}
+.cartitems{max-height:none}.qtyctrl button{width:36px;height:36px}
+#posProducts{padding-bottom:90px}.poscatalog .toolbar{position:sticky;top:0;background:#fff;z-index:3;padding:6px 0}
+body.onpos.hascart #abill{display:flex;justify-content:space-between;align-items:center;position:fixed;left:10px;right:10px;bottom:calc(66px + env(safe-area-inset-bottom));z-index:14;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px}
+body.onpos.hascart #abill b{font-size:18px}body.onpos.hascart #afab{bottom:calc(136px + env(safe-area-inset-bottom))}
+body.billopen #abill,body.billopen #afab{display:none!important}
+}

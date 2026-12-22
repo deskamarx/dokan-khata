@@ -31,7 +31,22 @@ public class MainActivity extends Activity {
    try(OutputStream o=getContentResolver().openOutputStream(d.getData())){o.write(pending.getBytes("UTF-8"));Toast.makeText(this,"File saved",0).show();}
    catch(Exception e){Toast.makeText(this,"Save failed",1).show();}}
  }
+  android.speech.SpeechRecognizer ear; String lang;
+ @JavascriptInterface public void listen(String l){ runOnUiThread(()->{lang=l;
+  if(checkSelfPermission("android.permission.RECORD_AUDIO")!=0){requestPermissions(new String[]{"android.permission.RECORD_AUDIO"},3);return;} hear();}); }
+ @Override public void onRequestPermissionsResult(int q,String[] p,int[] g){ if(q==3){if(g.length>0&&g[0]==0)hear();else js("heardError","Microphone permission denied");} }
+ void js(String f,String v){web.evaluateJavascript(f+"("+org.json.JSONObject.quote(v)+")",null);}
+ void hear(){
+  if(!android.speech.SpeechRecognizer.isRecognitionAvailable(this)){js("heardError","No speech service on this phone. Type instead.");return;}
+  if(ear!=null)ear.destroy(); ear=android.speech.SpeechRecognizer.createSpeechRecognizer(this);
+  ear.setRecognitionListener(new android.speech.RecognitionListener(){
+   public void onResults(Bundle b){java.util.ArrayList<String> r=b.getStringArrayList("results_recognition");if(r!=null&&!r.isEmpty())js("heard",r.get(0));else js("heardError","Heard nothing");}
+   public void onError(int e){js("heardError","Voice error "+e+". For offline use, download this language in phone speech settings.");}
+   public void onReadyForSpeech(Bundle b){} public void onBeginningOfSpeech(){} public void onRmsChanged(float f){} public void onBufferReceived(byte[] b){} public void onEndOfSpeech(){} public void onPartialResults(Bundle b){} public void onEvent(int t,Bundle b){}});
+  ear.startListening(new Intent("android.speech.action.RECOGNIZE_SPEECH").putExtra("android.speech.extra.LANGUAGE_MODEL","free_form").putExtra("android.speech.extra.LANGUAGE",lang).putExtra("android.speech.extra.PREFER_OFFLINE",true));
+ }
+ @Override public void onDestroy(){if(ear!=null)ear.destroy();super.onDestroy();}
  @Override public void onBackPressed(){
-  web.evaluateJavascript("(()=>{if(document.querySelector('#modalbg.show')){closeModal();return 1}if(page!=='dashboard'){go('dashboard');return 1}return 0})()",v->{if(!"1".equals(v))finish();});
+  web.evaluateJavascript("(()=>{if(window.back&&back())return 1;if(document.querySelector('#modalbg.show')){closeModal();return 1}if(page!=='dashboard'){go('dashboard');return 1}return 0})()",v->{if(!"1".equals(v))finish();});
  }
 }

@@ -192,6 +192,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .posbill{padding:14px}
 }
 </style>
+<link rel="stylesheet" href="assistant.css">
 </head>
 <body>
 <div class="app">
@@ -209,7 +210,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     <button data-page="expenses"><span class="ico">◈</span>Expenses</button>
     <button data-page="reports"><span class="ico">▥</span>Reports</button>
   </nav>
-  <div class="sidebottom">DEMO WORKSPACE · BDT (৳)<br><br>Version 3.0 · Local browser data</div>
+  <div class="sidebottom">DEMO WORKSPACE · BDT (৳)<br><br>Version 3.1 · Local browser data</div>
 </aside>
 <main class="main">
   <header class="topbar">
@@ -579,5 +580,6 @@ async function restore(f){if(!f)return;try{const d=JSON.parse(await f.text());if
 renderAll();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
+<script src="assistant.js"></script>
 </body>
 </html>

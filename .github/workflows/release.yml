@@ -12,7 +12,7 @@ jobs:
         with: {gradle-version: '8.7'}
       - run: echo "$KS" | base64 -d > app/release.jks && gradle assembleRelease && cp app/build/outputs/apk/release/app-release.apk DokanKhata.apk
         env: {KS: "${{secrets.KS}}", KS_PASS: "${{secrets.KS_PASS}}"}
-      - run: gh release create v3.0.${{github.run_number}} DokanKhata.apk --title "Dokan Khata 3.0" --notes "Signed Android installer"
+      - run: gh release create v3.1.${{github.run_number}} DokanKhata.apk --title "Dokan Khata 3.1" --notes "Signed Android installer"
         env: {GH_TOKEN: "${{github.token}}"}
   web:
     runs-on: ubuntu-latest
