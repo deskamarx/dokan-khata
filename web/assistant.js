@@ -19,7 +19,7 @@ function done(){persist();renderAll();say(L('✅ হয়ে গেছে','✅
 function one(a,what){if(a.length===1)return a[0];say(a.length?L('কোনটি? পুরো নাম বলুন:','Which one? Say the full name:')+'<br>'+a.slice(0,6).map(x=>esc(x.name)).join('<br>'):L(what+' খুঁজে পাইনি',what+' not found'))}
 const list=(a,f)=>a.length?a.slice(0,15).map(f).join('<br>'):L('কিছু নেই','Nothing found');
 const pline=p=>`${esc(p.name)} — ${p.stock} · ${money(p.price)}`;
-function run(raw){
+function run(raw,fromAI){
  say(raw,true);bn=/[\u0980-\u09ff]/.test(raw);const t=norm(raw),n=nums(t);
  if(pending&&has(t,'^(yes|ok|confirm|হ্যাঁ|হাঁ|জি|ঠিক আছে)$')){const f=pending;pending=null;return f()}
  if(pending&&has(t,'^(no|cancel|না|বাতিল)$')){pending=null;return say(L('বাতিল করা হলো','Cancelled'))}
@@ -50,6 +50,7 @@ function run(raw){
  const c=people('customers',t);if(c.length){return say(c.slice(0,3).map(x=>{const s=db.sales.filter(v=>v.party===x.name);return `<b>${esc(x.name)}</b> ${esc(x.phone)}<br>${L('বাকি','Due')} ${money(x.due)} · ${L('মোট কেনা','Bought')} ${money(sum(s,'total'))}<br>`+s.slice(0,5).map(v=>`${v.date}: ${money(v.total)}`).join('<br>')}).join('<hr>'))}
  const cat=[['switch|socket|সুইচ','Switches & sockets'],['lighting|লাইটিং','LED lighting'],['protection|সুরক্ষা','Electrical protection'],['accessor|এক্সেসরিজ','Accessories']].find(a=>has(t,'(type|category|ধরন|ক্যাটাগরি).*('+a[0]+')|('+a[0]+').*(type|category|ধরন|ক্যাটাগরি)'));
  const p=cat?db.products.filter(x=>x.cat===cat[1]):prods(t);if(p.length)return say(list(p,pline));
+ if(!fromAI&&window.aiRewrite&&aiRewrite(raw))return;
  say(L('বুঝতে পারিনি। যেমন: "আজকের বিক্রি", "রহিমের বাকি", "১৫ ওয়াট বাল্ব স্টক ১০ যোগ করো", "২টা ১৮ ওয়াট বাল্ব বিক্রি করো", "বিল করো"','Try: "today sales report", "Rahim due", "add 10 stock to 15w bulb", "sell 2 18w bulb", "complete sale"'));
 }
 document.body.insertAdjacentHTML('beforeend',`<button id="afab" aria-label="Voice assistant">🎙</button><div id="apanel"><div class="ahead"><b>সহকারী · Assistant</b><select id="alang"><option value="bn-BD">বাংলা</option><option value="en-US">English</option></select><button class="close" id="ax">×</button></div><div id="alog"></div><div class="ain"><button class="btn" id="amic">🎙</button><input id="atext" placeholder="বলুন বা লিখুন · Speak or type"><button class="btn light" id="asend">➤</button></div></div><button id="abill"></button>`);

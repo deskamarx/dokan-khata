@@ -15,6 +15,7 @@ public class MainActivity extends Activity {
    @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> c,FileChooserParams p){
     if(chooser!=null)chooser.onReceiveValue(null); chooser=c;
     startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*"),2); return true;}});
+  speak("",false);
   web.loadUrl("file:///android_asset/index.html");
  }
  @JavascriptInterface public void save(String name,String text,String type){
@@ -46,7 +47,14 @@ public class MainActivity extends Activity {
    public void onReadyForSpeech(Bundle b){} public void onBeginningOfSpeech(){} public void onRmsChanged(float f){} public void onBufferReceived(byte[] b){} public void onEndOfSpeech(){} public void onPartialResults(Bundle b){} public void onEvent(int t,Bundle b){}});
   ear.startListening(new Intent("android.speech.action.RECOGNIZE_SPEECH").putExtra("android.speech.extra.LANGUAGE_MODEL","free_form").putExtra("android.speech.extra.LANGUAGE",lang).putExtra("android.speech.extra.PREFER_OFFLINE",true));
  }
- @Override public void onDestroy(){if(ear!=null)ear.destroy();super.onDestroy();}
+  android.speech.tts.TextToSpeech tts;
+ @JavascriptInterface public void speak(String t,boolean bn){runOnUiThread(()->{
+  if(tts==null){tts=new android.speech.tts.TextToSpeech(this,s->{});return;}
+  tts.setLanguage(java.util.Locale.forLanguageTag(bn?"bn-BD":"en-US")); tts.speak(t,0,null,"a");});}
+ @JavascriptInterface public boolean aiReady(){return Llm.ready(this);}
+ @JavascriptInterface public void aiDownload(){Llm.download(this,m->runOnUiThread(()->js("aiNote",m)));}
+ @JavascriptInterface public void aiAsk(String q){Llm.ask(this,q,r->runOnUiThread(()->js("aiResult",r)));}
+ @Override public void onDestroy(){if(tts!=null)tts.shutdown();if(ear!=null)ear.destroy();super.onDestroy();}
  @Override public void onBackPressed(){
   web.evaluateJavascript("(()=>{if(window.back&&back())return 1;if(document.querySelector('#modalbg.show')){closeModal();return 1}if(page!=='dashboard'){go('dashboard');return 1}return 0})()",v->{if(!"1".equals(v))finish();});
  }
