@@ -1,0 +1,11 @@
+body{-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+.card,.modal{font-variant-numeric:tabular-nums}
+button:active:not(:disabled){transform:scale(.97)}
+.btn{min-height:38px}tbody tr:hover{background:#f8faff}
+.stats .card{transition:box-shadow .2s,transform .2s}.stats .card:hover{transform:translateY(-2px);box-shadow:0 14px 34px #1a2a4b14}
+.legend{display:none}
+#more{display:none;position:fixed;right:10px;bottom:calc(68px + env(safe-area-inset-bottom));background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 50px #0003;z-index:19;padding:6px;min-width:240px}
+#more.show{display:grid}#more button{background:none;text-align:left;padding:13px;border-radius:10px;color:var(--ink);font-weight:600}
+@media(max-width:760px){.bottomnav{overflow:visible;gap:0}.bottomnav button{flex:1;font-size:11px;min-height:46px}.toolbar input,.field input,.field select{font-size:16px}}
+@media(min-width:761px){#more{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

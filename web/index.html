@@ -193,6 +193,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 }
 </style>
 <link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="polish.css">
 </head>
 <body>
 <div class="app">
@@ -210,14 +211,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     <button data-page="expenses"><span class="ico">◈</span>Expenses</button>
     <button data-page="reports"><span class="ico">▥</span>Reports</button>
   </nav>
-  <div class="sidebottom">DEMO WORKSPACE · BDT (৳)<br><br>Version 3.1 · Local browser data</div>
+  <div class="sidebottom">BDT (৳)<br><br>Version 3.2 · Data stays on this device</div>
 </aside>
 <main class="main">
   <header class="topbar">
     <div><div class="eyebrow" id="crumb">WORKSPACE / OVERVIEW</div><h1 id="pageTitle">Good day, business owner 👋</h1></div>
     <div class="actions">
       <div class="search"><span aria-hidden="true">⌕</span><input id="globalSearch" placeholder="Search anything..." aria-label="Global search"></div>
-      <button class="btn" onclick="openSale()">＋ New sale</button>
+      <button class="btn" onclick="go('pos')">＋ New sale</button>
     </div>
   </header>
 
@@ -238,7 +239,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       </div></div>
     </div>
     <div class="card tablecard"><div class="cardtitle"><h3>Recent transactions</h3><button class="btn light" onclick="go('sales')">View all</button></div><div class="tablewrap"><table><thead><tr><th>Transaction</th><th>Party</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
-    <div class="notice" style="margin-top:15px;margin-bottom:0">Demo workspace: sample catalogue prices and opening stock are illustrative. Replace them with your verified Transtec BD SKU, cost and selling-price list before commercial use.</div>
+    <div class="notice" style="margin-top:15px;margin-bottom:0">New here? The products and records shown are samples. Replace them with your own, or erase them from the menu before real use.</div>
   </section>
 
   <section class="section" id="products">
@@ -362,7 +363,7 @@ function toast(t){const el=document.getElementById('toast');el.textContent=t;el.
 
 function last7Days(){
   const days=[];const now=new Date();
-  for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const iso=ymd(d);days.push({iso,label:d.toLocaleDateString('en-US',{weekday:'short'}).slice(0,1),value:0})}
+  for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const iso=ymd(d);days.push({iso,label:d.toLocaleDateString('en-US',{weekday:'short'}),value:0})}
   db.sales.forEach(s=>{const d=days.find(x=>x.iso===s.date);if(d)d.value+=Number(s.total||0)});
   return days;
 }
@@ -382,7 +383,7 @@ function renderProducts(){
   const a=db.products.filter(p=>(!q||(p.name+' '+p.sku+' '+(p.description||'')).toLowerCase().includes(q))&&(!cat||p.cat===cat));
   document.getElementById('productGrid').innerHTML=a.map(p=>{
     const img=p.images?.[0];
-    return `<article class="card product"><div class="prodimg" onclick="viewProduct(${p.id})" style="cursor:pointer">${img?`<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`:''}<span class="prodemoji" style="${img?'display:none':''}">${esc(p.emoji||'▤')}</span><span class="demo">PHOTO</span></div><div class="prodbody"><div class="prodbrand">TRANSTEC · ${esc(p.cat.toUpperCase())}</div><div class="prodname">${esc(p.name)}</div><div class="prodmeta">${esc(p.sku)} · ${p.images?.length||0} gallery images</div><div class="prodprice"><strong>${money(p.price)}</strong><span class="stock ${p.stock<10?'low':''}">${p.stock} in stock</span></div><div style="display:flex;gap:7px;margin-top:12px"><button class="btn light" style="font-size:10px;padding:7px 9px" onclick="viewProduct(${p.id})">Details & photos</button><button class="btn" style="font-size:10px;padding:7px 9px" onclick="editProduct(${p.id})">Edit</button><button class="btn light" style="font-size:10px" onclick="del('products',${p.id})">Delete</button></div></div></article>`;
+    return `<article class="card product"><div class="prodimg" onclick="viewProduct(${p.id})" style="cursor:pointer">${img?`<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`:''}<span class="prodemoji" style="${img?'display:none':''}">${esc(p.emoji||'▤')}</span><span class="demo">PHOTO</span></div><div class="prodbody"><div class="prodbrand">${esc(p.cat.toUpperCase())}</div><div class="prodname">${esc(p.name)}</div><div class="prodmeta">${esc(p.sku)} · ${p.images?.length||0} gallery images</div><div class="prodprice"><strong>${money(p.price)}</strong><span class="stock ${p.stock<10?'low':''}">${p.stock} in stock</span></div><div style="display:flex;gap:7px;margin-top:12px"><button class="btn light" style="font-size:10px;padding:7px 9px" onclick="viewProduct(${p.id})">Details & photos</button><button class="btn" style="font-size:10px;padding:7px 9px" onclick="editProduct(${p.id})">Edit</button><button class="btn light" style="font-size:10px" onclick="del('products',${p.id})">Delete</button></div></div></article>`;
   }).join('')||'<div class="empty">No matching products</div>';
 }
 function renderTransactions(type){
@@ -504,7 +505,7 @@ function viewProduct(id){
   const p=db.products.find(x=>x.id===id);if(!p)return;
   const imgs=p.images||[];
   const gallery=imgs.map((u,i)=>`<img src="${esc(u)}" alt="${esc(p.name)} photo ${i+1}" loading="lazy" onclick="const h=document.getElementById('heroProductImg');h.style.display='block';h.src=this.src" onerror="this.style.opacity='.25'">`).join('');
-  modal('Product details · '+p.name,`<div class="productdetail"><div class="heroimg"><span class="heroemoji">${esc(p.emoji||'▤')}</span>${imgs[0]?`<img id="heroProductImg" src="${esc(imgs[0])}" alt="${esc(p.name)}" onerror="this.style.display='none'">`:''}</div><div class="thumbs">${gallery||'<span>No product photos added</span>'}</div><div class="detailmeta"><span class="pill">TRANSTEC</span><span>${esc(p.sku)}</span><span>${esc(p.cat)}</span></div><p class="description">${esc(p.description||'No product description added yet.')}</p><div class="detailfacts"><div><small>Retail price</small><b>${money(p.price)}</b></div><div><small>Available stock</small><b>${p.stock} units</b></div><div><small>Purchase cost</small><b>${money(p.cost)}</b></div></div></div><div class="modalactions"><button class="btn light" onclick="closeModal()">Close</button><button class="btn" onclick="closeModal();go('pos');addToCart(${p.id})">Add to POS</button></div>`);
+  modal('Product details · '+p.name,`<div class="productdetail"><div class="heroimg"><span class="heroemoji">${esc(p.emoji||'▤')}</span>${imgs[0]?`<img id="heroProductImg" src="${esc(imgs[0])}" alt="${esc(p.name)}" onerror="this.style.display='none'">`:''}</div><div class="thumbs">${gallery||'<span>No product photos added</span>'}</div><div class="detailmeta"><span>${esc(p.sku)}</span><span>${esc(p.cat)}</span></div><p class="description">${esc(p.description||'No product description added yet.')}</p><div class="detailfacts"><div><small>Retail price</small><b>${money(p.price)}</b></div><div><small>Available stock</small><b>${p.stock} units</b></div><div><small>Purchase cost</small><b>${money(p.cost)}</b></div></div></div><div class="modalactions"><button class="btn light" onclick="closeModal()">Close</button><button class="btn" onclick="closeModal();go('pos');addToCart(${p.id})">Add to POS</button></div>`);
 }
 let cart=[];
 function renderPOSProducts(){
@@ -557,7 +558,7 @@ function completePOS(){
   const c=db.customers.find(x=>x.name.toLowerCase()===party.toLowerCase());
   if(c)c.due+=sale.due;
   persist();
-  const receipt=`<!doctype html><html><head><meta charset="utf-8"><title>Receipt ${esc(sale.id)}</title><style>body{font:14px Arial;max-width:340px;margin:25px auto;color:#222}h2{text-align:center;margin-bottom:2px}p{text-align:center;color:#555;font-size:12px}table{width:100%;border-collapse:collapse}td{padding:7px 2px;border-bottom:1px dashed #ccc}.r{text-align:right}.total{font-weight:bold;font-size:17px}</style></head><body><h2>DOKAN KHATA</h2><p>Sales receipt · ${esc(sale.date)}<br>Invoice #${esc(sale.id)}<br>${esc(party)}</p><table>${sale.items.map(x=>`<tr><td>${esc(x.name)} × ${x.qty}</td><td class="r">${money(x.price*x.qty)}</td></tr>`).join('')}<tr><td>Subtotal</td><td class="r">${money(sub)}</td></tr><tr><td>Discount</td><td class="r">${money(discount)}</td></tr><tr class="total"><td>Total</td><td class="r">${money(total)}</td></tr><tr><td>Paid</td><td class="r">${money(sale.paid)}</td></tr><tr><td>Due</td><td class="r">${money(sale.due)}</td></tr><tr><td>Change</td><td class="r">${money(Math.max(0,paid-total))}</td></tr></table><p>Thank you for your business.</p><script>window.onload=()=>window.print()<\/script></body></html>`;
+  const receipt=`<!doctype html><html><head><meta charset="utf-8"><title>Receipt ${esc(sale.id)}</title><style>body{font:14px Arial;max-width:340px;margin:25px auto;color:#222}h2{text-align:center;margin-bottom:2px}p{text-align:center;color:#555;font-size:12px}table{width:100%;border-collapse:collapse}td{padding:7px 2px;border-bottom:1px dashed #ccc}.r{text-align:right}.total{font-weight:bold;font-size:17px}</style></head><body><h2>${esc(localStorage.getItem('dkShop')||'DOKAN KHATA')}</h2><p>Sales receipt · ${esc(sale.date)}<br>Invoice #${esc(sale.id)}<br>${esc(party)}</p><table>${sale.items.map(x=>`<tr><td>${esc(x.name)} × ${x.qty}</td><td class="r">${money(x.price*x.qty)}</td></tr>`).join('')}<tr><td>Subtotal</td><td class="r">${money(sub)}</td></tr><tr><td>Discount</td><td class="r">${money(discount)}</td></tr><tr class="total"><td>Total</td><td class="r">${money(total)}</td></tr><tr><td>Paid</td><td class="r">${money(sale.paid)}</td></tr><tr><td>Due</td><td class="r">${money(sale.due)}</td></tr><tr><td>Change</td><td class="r">${money(Math.max(0,paid-total))}</td></tr></table><p>Thank you for your business.</p><script>window.onload=()=>window.print()<\/script></body></html>`;
   const w=window.Android?null:window.open('','_blank','width=420,height=650');
   if(window.Android)Android.print(receipt.replace(/<script>.*<\\\/script>/,''));
   if(w){w.document.write(receipt);w.document.close()}
@@ -581,5 +582,6 @@ renderAll();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
 <script src="assistant.js"></script>
+<script src="polish.js"></script>
 </body>
 </html>
