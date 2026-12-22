@@ -8,7 +8,7 @@ new MutationObserver(ms=>{for(const m of ms)for(const d of m.addedNodes){if(!d.c
  if(!me&&A&&localStorage.getItem('dkMute')!=='1')A.speak(t.slice(0,300),/[\u0980-\u09ff]/.test(t))}}).observe(log,{childList:true});
 const bar=document.createElement('div');bar.className='ain';
 const btn=(label,fn)=>{const b=document.createElement('button');b.className='btn light';b.textContent=label();b.onclick=()=>{fn();b.textContent=label()};bar.append(b)};
-btn(()=>localStorage.getItem('dkMute')==='1'?'🔇':'🔊',()=>{localStorage.setItem('dkMute',localStorage.getItem('dkMute')==='1'?'0':'1');A&&A.speak('',false)});
+if(A)btn(()=>localStorage.getItem('dkMute')==='1'?'🔇':'🔊',()=>{localStorage.setItem('dkMute',localStorage.getItem('dkMute')==='1'?'0':'1');A&&A.speak('',false)});
 btn(()=>on()?'Memory on':'Memory off',()=>{localStorage.setItem('dkMem',on()?'off':'on');if(!on())localStorage.removeItem(KEY)});
 btn(()=>'Clear',()=>{localStorage.removeItem(KEY);log.innerHTML=''});
 if(A)btn(()=>A.aiReady()?'AI ready':'Get AI (~400 MB)',()=>{if(!A.aiReady())A.aiDownload()});
