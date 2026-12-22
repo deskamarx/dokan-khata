@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f7fb">
+<meta name="description" content="Dokan Khata — smart business manager for retail shops. Sales, POS, stock, customers, suppliers, expenses and reports.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<title>Dokan Khata — Smart Business Manager</title>
+<style>
+:root{--ink:#172033;--muted:#738096;--line:#e8edf4;--bg:#f5f7fb;--card:#fff;--blue:#315efb;--blue2:#edf2ff;--green:#13966b;--red:#df5361;--amber:#d88a19;--shadow:0 10px 30px rgba(26,42,75,.06);--r:18px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;border:0}
+button:disabled{opacity:.5;cursor:not-allowed}
+.app{display:flex;min-height:100vh}
+.sidebar{width:248px;background:#fff;border-right:1px solid var(--line);padding:24px 16px;position:fixed;inset:0 auto 0 0;z-index:5;display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 28px}
+.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#315efb,#7b91ff);display:grid;place-items:center;color:#fff;font-weight:900;font-size:19px;box-shadow:0 7px 16px #315efb35}
+.brand strong{font-size:17px;letter-spacing:-.4px}
+.brand small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+.navlabel{font-size:10px;color:#9aa5b5;font-weight:800;letter-spacing:1.2px;padding:10px 12px}
+.nav{display:grid;gap:5px}
+.nav button{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:12px;color:#657188;background:transparent;text-align:left;font-weight:600;transition:.2s}
+.nav button:hover{background:#f6f8fc;color:var(--ink)}
+.nav button.active{background:var(--blue2);color:var(--blue)}
+.nav .ico{width:19px;text-align:center;font-size:16px}
+.sidebottom{margin-top:auto;border-top:1px solid var(--line);padding:17px 9px 0;color:var(--muted);font-size:11px}
+.main{margin-left:248px;width:calc(100% - 248px);padding:24px 30px 42px;max-width:1700px}
+.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px;gap:15px}
+.eyebrow{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:.6px}
+.topbar h1{font-size:25px;letter-spacing:-.8px;margin:3px 0 0}
+.actions{display:flex;align-items:center;gap:10px}
+.search{position:relative}
+.search input{width:230px;padding:11px 14px 11px 36px;border:1px solid var(--line);border-radius:12px;background:#fff;outline:0}
+.search span{position:absolute;left:12px;top:8px;color:#94a0b1;font-size:17px}
+.btn{padding:10px 15px;border-radius:11px;background:var(--blue);color:#fff;font-weight:700;box-shadow:0 6px 14px #315efb25}
+.btn:hover{filter:brightness(.96);transform:translateY(-1px)}
+.btn.light{background:#fff;color:#44516a;border:1px solid var(--line);box-shadow:none}
+.btn.green{background:var(--green)}
+.grid{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:19px;box-shadow:var(--shadow);min-width:0}
+.stathead{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-weight:650;font-size:12px}
+.staticon{width:34px;height:34px;border-radius:11px;background:#f1f4fa;display:grid;place-items:center;font-size:16px}
+.statval{font-size:26px;font-weight:800;letter-spacing:-.8px;margin:13px 0 4px}
+.statfoot{font-size:11px;color:var(--muted)}
+.positive{color:var(--green)}
+.negative{color:var(--red)}
+.dashgrid{grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr)}
+.cardtitle{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.cardtitle h3{margin:0;font-size:15px;letter-spacing:-.2px}
+.cardtitle small{color:var(--muted)}
+.chart{height:190px;display:flex;align-items:end;gap:13px;padding:10px 5px 0;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 46px,#f0f3f8 47px)}
+.barcol{height:100%;flex:1;display:flex;align-items:center;justify-content:end;flex-direction:column;gap:8px;min-width:0}
+.bar{width:min(27px,70%);border-radius:7px 7px 2px 2px;background:linear-gradient(180deg,#8ba4ff,#315efb);min-height:4px;transition:height .5s}
+.barcol small{font-size:10px;color:#8a95a6}
+.legend{display:flex;gap:17px;color:var(--muted);font-size:11px;margin-top:13px}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--blue);margin-right:6px}
+.dot.orange{background:#f0a34b}
+.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.quick button{background:#f7f9fd;border:1px solid #edf1f7;border-radius:13px;padding:15px;text-align:left;color:var(--ink);transition:.2s}
+.quick button:hover{border-color:#b9c8ff;background:#f1f4ff}
+.quick b{display:block;font-size:12px;margin-top:8px}
+.quick span{font-size:18px}
+.tablecard{margin-top:17px}
+.tablewrap{overflow:auto}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th{text-align:left;font-size:10px;letter-spacing:.7px;text-transform:uppercase;color:#97a1b0;padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:13px 12px;border-bottom:1px solid #f0f2f6;font-size:12px}
+tr:last-child td{border:0}
+.person{display:flex;align-items:center;gap:9px;font-weight:700}
+.avatar{width:30px;height:30px;border-radius:10px;background:#eaf0ff;color:#315efb;display:grid;place-items:center;font-size:11px;font-weight:800}
+.pill{padding:4px 8px;border-radius:20px;font-size:10px;font-weight:750;background:#e9f8f1;color:#16865f}
+.pill.due{background:#fff3e4;color:#c27b16}
+.pill.low{background:#fff0f1;color:#d14e5b}
+.section{display:none;animation:fade .25s ease}
+.section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+.toolbar input,.toolbar select,.field input,.field select,.field textarea{padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;outline:0;color:var(--ink)}
+.field textarea{width:100%;resize:vertical;line-height:1.45}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:2px solid #b9c8ff;outline-offset:1px}
+.toolbar input{min-width:210px}
+.products{grid-template-columns:repeat(4,minmax(0,1fr))}
+.product{overflow:hidden;padding:0}
+.prodimg{height:142px;background:linear-gradient(135deg,#eef2fa,#f9fbff);display:grid;place-items:center;position:relative}
+.prodimg img{width:100%;height:100%;object-fit:cover}
+.prodemoji{font-size:54px;filter:drop-shadow(0 8px 8px #22334a18)}
+.demo{position:absolute;top:10px;left:10px;background:#fff;border:1px solid #e8edf4;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:800;color:#69758a}
+.prodbody{padding:14px}
+.prodbrand{font-size:10px;color:var(--blue);font-weight:800;letter-spacing:.6px}
+.prodname{font-size:13px;font-weight:750;margin:5px 0}
+.prodmeta{font-size:10px;color:var(--muted)}
+.prodprice{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.prodprice strong{font-size:16px}
+.stock{font-size:10px;color:var(--green)}
+.stock.low{color:var(--red)}
+.formgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.field{display:grid;gap:6px}
+.field label{font-size:11px;color:var(--muted);font-weight:750}
+.field input,.field select,.field textarea{width:100%}
+.modalbg{position:fixed;inset:0;background:#10182880;z-index:20;display:none;align-items:center;justify-content:center;padding:18px}
+.modalbg.show{display:flex}
+.modal{background:#fff;border-radius:20px;width:min(560px,100%);padding:22px;box-shadow:0 24px 80px #0003;animation:fade .2s;max-height:92vh;overflow:auto}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:12px}
+.modalhead h3{margin:0}
+.close{background:#f1f3f7;border-radius:9px;width:32px;height:32px;font-size:18px;color:#68758a;flex:0 0 auto}
+.modalactions{display:flex;justify-content:end;gap:9px;margin-top:18px;flex-wrap:wrap}
+.empty{padding:35px;text-align:center;color:var(--muted)}
+.notice{background:#fff8e9;border:1px solid #f7e6bd;color:#946316;padding:11px 14px;border-radius:12px;font-size:11px;margin-bottom:16px}
+.mobilehead,.bottomnav{display:none}
+.toast{position:fixed;right:24px;bottom:24px;background:#172033;color:#fff;padding:12px 17px;border-radius:12px;box-shadow:var(--shadow);z-index:50;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;max-width:min(360px,90vw)}
+.toast.show{opacity:1;transform:none}
+.poslayout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(310px,.85fr);gap:16px;align-items:start}
+.poscatalog,.posbill{min-width:0}
+.posproducts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.posproduct{background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px;text-align:left;display:grid;gap:5px;color:var(--ink);min-width:0;transition:.18s}
+.posproduct:hover{border-color:#a9bbff;transform:translateY(-2px);box-shadow:var(--shadow)}
+.posproduct:disabled{opacity:.45}
+.posphoto{height:85px;border-radius:9px;background:#f4f6fa;display:grid;place-items:center;overflow:hidden;position:relative}
+.posemoji{font-size:29px;line-height:1}
+.posphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f4f6fa}
+.posproduct b{font-size:11px;line-height:1.3}
+.posproduct small{font-size:9px;color:var(--muted)}
+.posproduct strong{font-size:13px;color:var(--blue)}
+.posbill{position:sticky;top:16px}
+.cartitems{max-height:330px;overflow:auto}
+.cartline{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:8px;padding:11px 0;border-bottom:1px solid var(--line)}
+.cartname{display:grid;gap:3px}
+.cartname b{font-size:11px}
+.cartname small{font-size:10px;color:var(--muted)}
+.cartline>strong{font-size:11px}
+.qtyctrl{display:flex;align-items:center;gap:7px}
+.qtyctrl button{width:23px;height:23px;border-radius:7px;background:#eef2ff;color:var(--blue);font-weight:800}
+.qtyctrl b{font-size:11px}
+.posfields{display:grid;gap:9px;margin-top:14px}
+.posfields .field input{padding:9px}
+.billtotals{border-top:1px solid var(--line);margin-top:15px;padding-top:12px;display:grid;gap:9px}
+.billtotals>div{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.billtotals b{color:var(--ink)}
+.billtotals .grand{font-size:14px;color:var(--ink);padding:8px 0;border-top:1px dashed var(--line)}
+.billtotals .grand b{font-size:19px;color:var(--blue)}
+.checkout{width:100%;margin-top:15px;padding:13px}
+.poshint{font-size:9px;color:var(--muted);margin-top:9px;line-height:1.5}
+.productdetail .heroimg{height:220px;background:#f5f7fb;border-radius:14px;display:grid;place-items:center;overflow:hidden;position:relative}
+.heroemoji{font-size:64px;opacity:.55}
+.heroimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f5f7fb}
+.thumbs{display:flex;gap:8px;overflow:auto;padding:10px 0}
+.thumbs img{width:70px;height:65px;object-fit:contain;background:#f5f7fb;border:1px solid var(--line);border-radius:9px;padding:4px;cursor:pointer;flex:0 0 auto}
+.detailmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:10px;color:var(--muted)}
+.description{font-size:12px;line-height:1.6;color:#566277;white-space:pre-wrap}
+.detailfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.detailfacts div{background:#f6f8fc;border-radius:10px;padding:10px;display:grid;gap:4px}
+.detailfacts small{font-size:9px;color:var(--muted)}
+.detailfacts b{font-size:12px}
+@media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(3,1fr)}.main{padding:22px}.dashgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:1000px){.poslayout{grid-template-columns:1fr}.posbill{position:static}.posproducts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){
+.sidebar{display:none}
+.main{margin:0;width:100%;padding:17px 14px 88px}
+.topbar{align-items:flex-start;margin-bottom:19px}
+.topbar h1{font-size:22px}
+.actions .search{display:none}
+.actions .btn{padding:9px 11px;font-size:11px}
+.stats{gap:10px}
+.card{padding:14px;border-radius:15px}
+.statval{font-size:21px}
+.stathead{font-size:10px}
+.staticon{width:29px;height:29px}
+.dashgrid{grid-template-columns:1fr}
+.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.prodimg{height:115px}
+.prodbody{padding:11px}
+.prodname{font-size:12px}
+.prodprice strong{font-size:14px}
+.tablecard{padding:12px}
+.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:10;overflow-x:auto;gap:8px;padding:8px 3px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -8px 22px #1b2b4a0a}
+.bottomnav button{background:none;color:#8792a4;font-size:9px;font-weight:700;display:grid;gap:3px;justify-items:center;min-width:48px}
+.bottomnav button span{font-size:17px}
+.bottomnav button.active{color:var(--blue)}
+.formgrid{grid-template-columns:1fr}
+.toolbar input{flex:1;min-width:130px}
+.toolbar .btn{font-size:11px}
+.notice{font-size:10px}
+.toast{right:12px;bottom:78px}
+.posproducts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.posphoto{height:75px}
+.detailfacts{grid-template-columns:1fr 1fr}
+.posbill{padding:14px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><div class="logo">D</div><div><strong>Dokan Khata</strong><small>Smart business manager</small></div></div>
+  <div class="navlabel">WORKSPACE</div>
+  <nav class="nav" aria-label="Main navigation">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span>Overview</button>
+    <button data-page="pos"><span class="ico">▣</span>POS terminal</button>
+    <button data-page="sales"><span class="ico">↗</span>Sales</button>
+    <button data-page="purchases"><span class="ico">↙</span>Purchases</button>
+    <button data-page="products"><span class="ico">▤</span>Products & stock</button>
+    <button data-page="customers"><span class="ico">♙</span>Customers</button>
+    <button data-page="suppliers"><span class="ico">♧</span>Suppliers</button>
+    <button data-page="expenses"><span class="ico">◈</span>Expenses</button>
+    <button data-page="reports"><span class="ico">▥</span>Reports</button>
+  </nav>
+  <div class="sidebottom">DEMO WORKSPACE · BDT (৳)<br><br>Version 3.0 · Local browser data</div>
+</aside>
+<main class="main">
+  <header class="topbar">
+    <div><div class="eyebrow" id="crumb">WORKSPACE / OVERVIEW</div><h1 id="pageTitle">Good day, business owner 👋</h1></div>
+    <div class="actions">
+      <div class="search"><span aria-hidden="true">⌕</span><input id="globalSearch" placeholder="Search anything..." aria-label="Global search"></div>
+      <button class="btn" onclick="openSale()">＋ New sale</button>
+    </div>
+  </header>
+
+  <section class="section active" id="dashboard" aria-labelledby="pageTitle">
+    <div class="stats grid">
+      <div class="card"><div class="stathead">Total sales <span class="staticon" aria-hidden="true">↗</span></div><div class="statval" id="totalSales">৳ 0</div><div class="statfoot"><span class="positive">●</span> Recorded sales</div></div>
+      <div class="card"><div class="stathead">Total purchases <span class="staticon" aria-hidden="true">↙</span></div><div class="statval" id="totalPurchases">৳ 0</div><div class="statfoot">Supplier purchases</div></div>
+      <div class="card"><div class="stathead">Customer due <span class="staticon" aria-hidden="true">◷</span></div><div class="statval" id="totalDue">৳ 0</div><div class="statfoot">Outstanding receivables</div></div>
+      <div class="card"><div class="stathead">Products in stock <span class="staticon" aria-hidden="true">▤</span></div><div class="statval" id="stockCount">0</div><div class="statfoot">Units across catalogue</div></div>
+    </div>
+    <div class="grid dashgrid">
+      <div class="card"><div class="cardtitle"><h3>Sales activity</h3><small>Last 7 days · live data</small></div><div class="chart" id="salesChart"></div><div class="legend"><span><i class="dot"></i>Sales value</span><span><i class="dot orange"></i>BDT</span></div></div>
+      <div class="card"><div class="cardtitle"><h3>Quick actions</h3><small>Shortcuts</small></div><div class="quick">
+        <button onclick="openSale()"><span aria-hidden="true">＋</span><b>Create sale</b></button>
+        <button onclick="openPurchase()"><span aria-hidden="true">▣</span><b>Record purchase</b></button>
+        <button onclick="go('products')"><span aria-hidden="true">▤</span><b>Manage stock</b></button>
+        <button onclick="go('customers')"><span aria-hidden="true">♙</span><b>Add customer</b></button>
+      </div></div>
+    </div>
+    <div class="card tablecard"><div class="cardtitle"><h3>Recent transactions</h3><button class="btn light" onclick="go('sales')">View all</button></div><div class="tablewrap"><table><thead><tr><th>Transaction</th><th>Party</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
+    <div class="notice" style="margin-top:15px;margin-bottom:0">Demo workspace: sample catalogue prices and opening stock are illustrative. Replace them with your verified Transtec BD SKU, cost and selling-price list before commercial use.</div>
+  </section>
+
+  <section class="section" id="products">
+    <div class="toolbar">
+      <input id="productSearch" placeholder="Search product / SKU..." oninput="renderProducts()" aria-label="Search products">
+      <select id="categoryFilter" onchange="renderProducts()" aria-label="Filter by category">
+        <option value="">All categories</option><option>Switches & sockets</option><option>LED lighting</option><option>Electrical protection</option><option>Accessories</option>
+      </select>
+      <button class="btn" onclick="openProduct()">＋ Add product</button>
+    </div>
+    <div class="grid products" id="productGrid"></div>
+  </section>
+
+  <section class="section" id="pos">
+    <div class="poslayout">
+      <div class="poscatalog card">
+        <div class="cardtitle"><div><h3>Point of sale</h3><small>Search or select an item to add it to the bill</small></div><span class="pill">COUNTER MODE</span></div>
+        <div class="toolbar">
+          <input id="posSearch" placeholder="Search product, SKU or category..." oninput="renderPOSProducts()" aria-label="Search POS products">
+          <select id="posCategory" onchange="renderPOSProducts()" aria-label="Filter POS by category">
+            <option value="">All categories</option><option>Switches & sockets</option><option>LED lighting</option><option>Electrical protection</option><option>Accessories</option>
+          </select>
+        </div>
+        <div class="grid posproducts" id="posProducts"></div>
+      </div>
+      <aside class="posbill card">
+        <div class="cardtitle"><div><h3>Current bill</h3><small id="cartCount">0 items</small></div><button class="btn light" onclick="clearCart()">Clear</button></div>
+        <div id="cartItems" class="cartitems"><div class="empty">Your cart is empty. Add products to start a sale.</div></div>
+        <div class="posfields">
+          <div class="field"><label for="posCustomer">Customer</label><input id="posCustomer" placeholder="Walk-in customer"></div>
+          <div class="field"><label for="posDiscount">Discount (৳)</label><input id="posDiscount" type="number" min="0" value="0" oninput="renderCart()"></div>
+          <div class="field"><label for="posPaid">Payment received (৳)</label><input id="posPaid" type="number" min="0" value="0" oninput="renderCart()"></div>
+        </div>
+        <div class="billtotals">
+          <div><span>Subtotal</span><b id="cartSubtotal">৳ 0</b></div>
+          <div><span>Discount</span><b id="cartDiscount">৳ 0</b></div>
+          <div class="grand"><span>Total payable</span><b id="cartTotal">৳ 0</b></div>
+          <div><span>Change</span><b id="cartChange">৳ 0</b></div>
+          <div><span>Due</span><b id="cartDue">৳ 0</b></div>
+        </div>
+        <button class="btn green checkout" onclick="completePOS()">Complete sale & print receipt</button>
+        <div class="poshint">Demo checkout records the sale locally and deducts stock. No real payment gateway is connected.</div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="sales"><div class="toolbar"><input id="salesSearch" placeholder="Search sales..." oninput="renderTransactions('sales')" aria-label="Search sales"><button class="btn" onclick="openSale()">＋ New sale</button></div><div class="card tablecard" style="margin:0"><div class="tablewrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Total</th><th>Paid</th><th>Due</th><th>Status</th></tr></thead><tbody id="salesRows"></tbody></table></div></div></section>
+  <section class="section" id="purchases"><div class="toolbar"><input id="purchaseSearch" placeholder="Search purchases..." oninput="renderTransactions('purchases')" aria-label="Search purchases"><button class="btn" onclick="openPurchase()">＋ New purchase</button></div><div class="card tablecard" style="margin:0"><div class="tablewrap"><table><thead><tr><th>Ref</th><th>Supplier</th><th>Date</th><th>Total</th><th>Paid</th><th>Due</th><th>Status</th></tr></thead><tbody id="purchaseRows"></tbody></table></div></div></section>
+  <section class="section" id="customers"><div class="toolbar"><input id="customerSearch" placeholder="Search customers..." oninput="renderPeople('customers')" aria-label="Search customers"><button class="btn" onclick="openPerson('customer')">＋ Add customer</button></div><div class="card tablecard" style="margin:0"><div class="tablewrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Address</th><th>Total due</th><th>Action</th></tr></thead><tbody id="customerRows"></tbody></table></div></div></section>
+  <section class="section" id="suppliers"><div class="toolbar"><input id="supplierSearch" placeholder="Search suppliers..." oninput="renderPeople('suppliers')" aria-label="Search suppliers"><button class="btn" onclick="openPerson('supplier')">＋ Add supplier</button></div><div class="card tablecard" style="margin:0"><div class="tablewrap"><table><thead><tr><th>Supplier</th><th>Phone</th><th>Address</th><th>Payable</th><th>Action</th></tr></thead><tbody id="supplierRows"></tbody></table></div></div></section>
+  <section class="section" id="expenses"><div class="toolbar"><button class="btn" onclick="openExpense()">＋ Add expense</button></div><div class="card tablecard" style="margin:0"><div class="tablewrap"><table><thead><tr><th>Expense</th><th>Category</th><th>Date</th><th>Amount</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div></section>
+  <section class="section" id="reports"><div class="stats grid"><div class="card"><div class="stathead">Gross sales</div><div class="statval" id="rSales">৳ 0</div></div><div class="card"><div class="stathead">Purchases</div><div class="statval" id="rPurchases">৳ 0</div></div><div class="card"><div class="stathead">Expenses</div><div class="statval" id="rExpenses">৳ 0</div></div><div class="card"><div class="stathead">Net movement*</div><div class="statval" id="rNet">৳ 0</div></div></div><div class="card"><div class="cardtitle"><h3>Business summary</h3><button class="btn light" onclick="exportCSV()">⇩ Export CSV</button><button class="btn light" onclick="save('dokan-khata-backup.json',JSON.stringify(db),'application/json')">Backup</button><label class="btn light">Restore<input type="file" accept=".json,application/json" hidden onchange="restore(this.files[0])"></label></div><p style="color:var(--muted);font-size:12px">*Net movement is a simple sales minus purchases and expenses calculation; it is not an accounting profit statement and excludes inventory valuation, tax and other adjustments.</p><div id="reportDetails"></div></div></section>
+</main>
+</div>
+<nav class="bottomnav" aria-label="Mobile navigation">
+  <button class="active" data-page="dashboard"><span aria-hidden="true">▦</span>Home</button>
+  <button data-page="pos"><span aria-hidden="true">▣</span>POS</button>
+  <button data-page="sales"><span aria-hidden="true">↗</span>Sales</button>
+  <button data-page="products"><span aria-hidden="true">▤</span>Products</button>
+  <button data-page="customers"><span aria-hidden="true">♙</span>People</button>
+  <button data-page="reports"><span aria-hidden="true">▥</span>Reports</button>
+  <button data-page="purchases"><span>↙</span>Purchases</button><button data-page="suppliers"><span>♧</span>Suppliers</button><button data-page="expenses"><span>◈</span>Expenses</button>
+</nav>
+<div class="modalbg" id="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalhead"><h3 id="modalTitle">New entry</h3><button class="close" onclick="closeModal()" aria-label="Close dialog">×</button></div><div id="modalContent"></div></div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const money=n=>'৳ '+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});
+const ymd=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const today=()=>ymd(new Date());
+const uid=()=>Date.now()*1000+Math.floor(Math.random()*1000);
+
+function seedDB(){return{
+products:[
+{id:1,name:'Cosmo 1-Gang 1-Way Switch',sku:'CS-01',cat:'Switches & sockets',price:120,cost:82,stock:45,emoji:'🔘',description:'Transtec Cosmo Series modular 1-gang, 1-way wall switch. Sample catalogue entry; confirm exact rating and code with the current product pack.',images:['https://gadgetforbd.com/wp-content/uploads/2025/12/1-GANG-1-WAY-SWITCH-scaled-1.png','https://www.transteclighting.com/wp-content/uploads/2025/05/Piano-Series-1.png','https://www.transteclighting.com/wp-content/uploads/2025/06/Transtec_OSLO-Series_-Three-Gang-one-Way.png']},
+{id:2,name:'Oslo Series 3-Gang 1-Way Switch',sku:'OS-3G-1W',cat:'Switches & sockets',price:195,cost:138,stock:32,emoji:'🔘',description:'Transtec Oslo Series three-gang, one-way switch assembly with contemporary faceplate. Image gallery contains branded series views.',images:['https://www.transteclighting.com/wp-content/uploads/2025/06/Transtec_OSLO-Series_-Three-Gang-one-Way.png','https://www.transteclighting.com/wp-content/uploads/2025/05/Piano-Series-1.png']},
+{id:3,name:'Pearl Series 5-Pin Multi-Function Socket',sku:'GL16-PEARL',cat:'Switches & sockets',price:545,cost:158,stock:26,emoji:'🔌',description:'Transtec Pearl Series 5-pin multi-function socket. Retail listing identifies model GL16; verify the exact code/finish before ordering.',images:['https://static-01.daraz.com.bd/p/19da90b5fa40c4d78d95a08111eaed97.png','https://www.transteclighting.com/wp-content/uploads/2025/06/Transtec_OSLO-Series_10-Pin-Multi-Function-Socket.png','https://www.transteclighting.com/wp-content/uploads/2025/05/3248-16_May_23_TEL_Transtec_E-commerce-Thumbnail_Gold_5pin.png']},
+{id:4,name:'Bright LED Bulb 15W',sku:'BRIGHT-15W',cat:'LED lighting',price:180,cost:125,stock:60,emoji:'💡',description:'Transtec Bright CDL LED bulb, screw base, 15W. Brand product listing shows a bulb and branded retail carton; confirm base type and colour temperature.',images:['https://i.chaldn.com/_mpimage/transtec-bright-cdl-led-bulb-screw-15-watt-1-pcs?q=best&src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D96264&v=1','https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png']},
+{id:5,name:'Bright LED Bulb 18W',sku:'BRIGHT-18W',cat:'LED lighting',price:260,cost:188,stock:38,emoji:'💡',description:'Transtec Bright LED bulb 18W shown with branded packaging. Confirm exact variant, base and colour temperature from the carton.',images:['https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png','https://i.chaldn.com/_mpimage/transtec-bright-cdl-led-bulb-screw-15-watt-1-pcs?q=best&src=https%3A%2F%2Feggyolk.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D96264&v=1']},
+{id:6,name:'LED Panel Light 6W',sku:'PANEL-06W',cat:'LED lighting',price:320,cost:238,stock:18,emoji:'◉',description:'Transtec LED panel-light category sample. This gallery uses Transtec lighting range imagery; exact panel model and wattage should be confirmed.',images:['https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png','https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png']},
+{id:7,name:'LED Batten / Linear Light',sku:'BATTEN-20',cat:'LED lighting',price:490,cost:365,stock:14,emoji:'▱',description:'Transtec linear/batten lighting category sample. Confirm wattage, length, colour temperature and exact product code before quoting.',images:['https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png','https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png']},
+{id:8,name:'Transtec Double-Pole Circuit Breaker',sku:'DP-CB-DEMO',cat:'Electrical protection',price:390,cost:285,stock:21,emoji:'⚡',description:'Transtec-branded double-pole circuit breaker product image. Verify current rating, breaking capacity and applicable standard from the actual device label.',images:['https://www.transteclighting.com/wp-content/uploads/2025/05/3259-2_May_23_TEL_Transtec_E-commerce-Thumbnail_Circuit-Breaker_DP.png','https://www.transteclighting.com/wp-content/uploads/2025/05/3248-16_May_23_TEL_Transtec_E-commerce-Thumbnail_Gold_5pin.png']},
+{id:9,name:'Transtec Lamp Holder',sku:'LAMP-HOLDER',cat:'Accessories',price:55,cost:32,stock:75,emoji:'◉',description:'Lamp-holder category sample for the Transtec electrical accessories catalogue. Image is a category reference, not a confirmed model-specific packshot.',images:['https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png','https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png']},
+{id:10,name:'Oslo Series 10-Pin Multi-Function Socket',sku:'OS-10P',cat:'Accessories',price:450,cost:330,stock:9,emoji:'🔌',description:'Transtec Oslo Series 10-pin multi-function socket shown with matching packaging. Verify exact product specification and model code.',images:['https://www.transteclighting.com/wp-content/uploads/2025/06/Transtec_OSLO-Series_10-Pin-Multi-Function-Socket.png','https://static-01.daraz.com.bd/p/19da90b5fa40c4d78d95a08111eaed97.png']},
+{id:11,name:'Piano Series Fan Regulator',sku:'PS-FAN-REG',cat:'Switches & sockets',price:280,cost:205,stock:5,emoji:'◌',description:'Transtec Piano Series modular fan-control accessory category reference. Confirm the specific regulator type and electrical rating.',images:['https://www.transteclighting.com/wp-content/uploads/2025/05/Piano-Series-1.png','https://www.transteclighting.com/wp-content/uploads/2025/06/Transtec_OSLO-Series_-Three-Gang-one-Way.png']},
+{id:12,name:'LED Floodlight',sku:'FLOODLIGHT-DEMO',cat:'LED lighting',price:1250,cost:940,stock:7,emoji:'🔦',description:'Transtec lighting range category sample. Confirm actual wattage, IP rating, beam angle and model code before purchase or sale.',images:['https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png','https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png']}
+],
+customers:[{id:1,name:'Rahim Electric Store',phone:'01700-000001',address:'Mirpur, Dhaka',due:850},{id:2,name:'Sadia Enterprise',phone:'01800-000002',address:'Uttara, Dhaka',due:0},{id:3,name:'M/S Noor Traders',phone:'01900-000003',address:'Mohammadpur, Dhaka',due:1200}],
+suppliers:[{id:1,name:'Transtec BD — Demo Supplier',phone:'',address:'Demo supplier record',due:0},{id:2,name:'Local Electrical Wholesale',phone:'',address:'Dhaka',due:0}],
+sales:[{id:1001,party:'Rahim Electric Store',date:today(),total:2850,paid:2000,due:850},{id:1002,party:'Sadia Enterprise',date:today(),total:1640,paid:1640,due:0}],
+purchases:[{id:2001,party:'Transtec BD — Demo Supplier',date:today(),total:12500,paid:10000,due:2500}],
+expenses:[{name:'Shop rent',cat:'Rent',date:today(),amount:8000},{name:'Transport',cat:'Delivery',date:today(),amount:450}]
+}}
+let db=seedDB();
+try{const saved=localStorage.getItem('dokanKhataDemo');if(saved){const p=JSON.parse(saved);if(p&&typeof p==='object')db=p}}catch(e){}
+['products','customers','suppliers','sales','purchases','expenses'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
+db.products.forEach(p=>{if(!Array.isArray(p.images))p.images=[];p.description=p.description||'Transtec electrical product sample. Confirm exact model specifications before sale.';p.emoji=p.emoji||'▤';p.stock=Number(p.stock)||0;p.price=Number(p.price)||0;p.cost=Number(p.cost)||0});
+db.sales.forEach(s=>{s.total=Number(s.total)||0;s.paid=Number(s.paid)||0;s.due=Number(s.due)||0});
+db.purchases.forEach(s=>{s.total=Number(s.total)||0;s.paid=Number(s.paid)||0;s.due=Number(s.due)||0});
+db.customers.forEach(s=>s.due=Number(s.due)||0);
+db.suppliers.forEach(s=>s.due=Number(s.due)||0);
+db.expenses.forEach(s=>s.amount=Number(s.amount)||0);
+
+function persist(){try{localStorage.setItem('dokanKhataDemo',JSON.stringify(db))}catch(e){setTimeout(()=>toast('Could not save! Storage full or blocked'),50)}}
+['products','customers','suppliers','sales','purchases','expenses'].forEach(k=>db[k]=db[k].filter(x=>x&&typeof x==='object'));
+db.products.concat(db.customers,db.suppliers,db.sales,db.purchases).forEach(x=>x.id=Number(x.id)||uid());
+let page='dashboard';
+function go(p){
+  page=p;
+  document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===p));
+  document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));
+  const names={dashboard:'Good day, business owner 👋',pos:'Point of sale',sales:'Sales',purchases:'Purchases',products:'Products & stock',customers:'Customers',suppliers:'Suppliers',expenses:'Expenses',reports:'Business reports'};
+  document.getElementById('pageTitle').textContent=names[p]||'Dokan Khata';
+  document.getElementById('crumb').textContent='WORKSPACE / '+p.toUpperCase();
+  renderAll();
+}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function sum(a,k){return a.reduce((s,x)=>s+Number(x[k]||0),0)}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2300)}
+
+function last7Days(){
+  const days=[];const now=new Date();
+  for(let i=6;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);const iso=ymd(d);days.push({iso,label:d.toLocaleDateString('en-US',{weekday:'short'}).slice(0,1),value:0})}
+  db.sales.forEach(s=>{const d=days.find(x=>x.iso===s.date);if(d)d.value+=Number(s.total||0)});
+  return days;
+}
+function renderDashboard(){
+  const ts=sum(db.sales,'total'),tp=sum(db.purchases,'total'),due=sum(db.sales,'due'),stock=sum(db.products,'stock');
+  document.getElementById('totalSales').textContent=money(ts);
+  document.getElementById('totalPurchases').textContent=money(tp);
+  document.getElementById('totalDue').textContent=money(due);
+  document.getElementById('stockCount').textContent=stock.toLocaleString();
+  const days=last7Days();const max=Math.max(1,...days.map(d=>d.value));
+  document.getElementById('salesChart').innerHTML=days.map(d=>`<div class="barcol"><div class="bar" style="height:${Math.max(8,d.value/max*145)}px" title="${d.iso}: ${money(d.value)}"></div><small>${d.label}</small></div>`).join('');
+  const rows=[...db.sales.map(x=>({...x,type:'Sale'})),...db.purchases.map(x=>({...x,type:'Purchase'}))].sort((a,b)=>b.id-a.id).slice(0,5);
+  document.getElementById('recentRows').innerHTML=rows.map(x=>`<tr><td><b>${x.type} #${esc(x.id)}</b></td><td>${esc(x.party)}</td><td>${esc(x.date)}</td><td><b>${money(x.total)}</b></td><td><span class="pill ${x.due?'due':''}">${x.due?'Due':'Paid'}</span></td></tr>`).join('')||'<tr><td colspan="5" class="empty">No transactions yet</td></tr>';
+}
+function renderProducts(){
+  const q=(document.getElementById('productSearch')?.value||'').toLowerCase(),cat=document.getElementById('categoryFilter')?.value||'';
+  const a=db.products.filter(p=>(!q||(p.name+' '+p.sku+' '+(p.description||'')).toLowerCase().includes(q))&&(!cat||p.cat===cat));
+  document.getElementById('productGrid').innerHTML=a.map(p=>{
+    const img=p.images?.[0];
+    return `<article class="card product"><div class="prodimg" onclick="viewProduct(${p.id})" style="cursor:pointer">${img?`<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`:''}<span class="prodemoji" style="${img?'display:none':''}">${esc(p.emoji||'▤')}</span><span class="demo">PHOTO</span></div><div class="prodbody"><div class="prodbrand">TRANSTEC · ${esc(p.cat.toUpperCase())}</div><div class="prodname">${esc(p.name)}</div><div class="prodmeta">${esc(p.sku)} · ${p.images?.length||0} gallery images</div><div class="prodprice"><strong>${money(p.price)}</strong><span class="stock ${p.stock<10?'low':''}">${p.stock} in stock</span></div><div style="display:flex;gap:7px;margin-top:12px"><button class="btn light" style="font-size:10px;padding:7px 9px" onclick="viewProduct(${p.id})">Details & photos</button><button class="btn" style="font-size:10px;padding:7px 9px" onclick="editProduct(${p.id})">Edit</button><button class="btn light" style="font-size:10px" onclick="del('products',${p.id})">Delete</button></div></div></article>`;
+  }).join('')||'<div class="empty">No matching products</div>';
+}
+function renderTransactions(type){
+  const arr=db[type],q=(document.getElementById(type+'Search')?.value||'').toLowerCase(),el=document.getElementById(type==='sales'?'salesRows':'purchaseRows');
+  el.innerHTML=arr.filter(x=>(x.party+' '+x.id).toLowerCase().includes(q)).map(x=>`<tr><td><b>#${esc(x.id)}</b></td><td>${esc(x.party)}</td><td>${esc(x.date)}</td><td>${money(x.total)}</td><td>${money(x.paid)}</td><td>${money(x.due)}</td><td><span class="pill ${x.due?'due':''}">${x.due?'Due':'Paid'}</span></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No records found</td></tr>';
+}
+function renderPeople(type){
+  const a=type==='customers'?db.customers:db.suppliers,q=(document.getElementById(type==='customers'?'customerSearch':'supplierSearch')?.value||'').toLowerCase(),el=document.getElementById(type==='customers'?'customerRows':'supplierRows');
+  el.innerHTML=a.filter(x=>(x.name+' '+x.phone).toLowerCase().includes(q)).map(x=>{
+    const initial=(x.name||'').trim().charAt(0).toUpperCase()||'?';
+    return `<tr><td><div class="person"><span class="avatar">${esc(initial)}</span>${esc(x.name)}</div></td><td>${esc(x.phone||'—')}</td><td>${esc(x.address||'—')}</td><td><b>${money(x.due)}</b></td><td><button class="btn light" style="padding:6px 9px;font-size:10px" onclick="editPerson('${type}',${x.id})">Edit</button> ${x.due>0?`<button class="btn green" onclick="pay('${type}',${x.id})">Payment</button>`:''} <button class="btn light" onclick="del('${type}',${x.id})">Delete</button></td></tr>`;
+  }).join('')||'<tr><td colspan="5" class="empty">No records found</td></tr>';
+}
+function renderExpenses(){document.getElementById('expenseRows').innerHTML=db.expenses.map((x,i)=>`<tr><td><b>${esc(x.name)}</b></td><td>${esc(x.cat)}</td><td>${esc(x.date)}</td><td><b>${money(x.amount)}</b> <button class="btn light" onclick="del('expenses',${i})">Delete</button></td></tr>`).join('')||'<tr><td colspan="4" class="empty">No expenses yet</td></tr>'}
+function renderReports(){
+  const s=sum(db.sales,'total'),p=sum(db.purchases,'total'),e=sum(db.expenses,'amount');
+  document.getElementById('rSales').textContent=money(s);
+  document.getElementById('rPurchases').textContent=money(p);
+  document.getElementById('rExpenses').textContent=money(e);
+  document.getElementById('rNet').textContent=money(s-p-e);
+  document.getElementById('reportDetails').innerHTML=`<p>Sales entries: <b>${db.sales.length}</b> · Purchase entries: <b>${db.purchases.length}</b> · Expense entries: <b>${db.expenses.length}</b> · Product SKUs: <b>${db.products.length}</b></p>`;
+}
+function renderAll(){renderDashboard();renderProducts();renderPOSProducts();renderCart();renderTransactions('sales');renderTransactions('purchases');renderPeople('customers');renderPeople('suppliers');renderExpenses();renderReports()}
+
+function modal(title,body,submit){
+  const bg=document.getElementById('modalbg'),content=document.getElementById('modalContent');
+  document.getElementById('modalTitle').textContent=title;
+  content.innerHTML=body;
+  bg.classList.add('show');
+  const btn=document.getElementById('modalSubmit');
+  if(btn){btn.disabled=false;btn.onclick=submit}
+  const first=content.querySelector('input,select,textarea');
+  if(first)setTimeout(()=>first.focus(),40);
+}
+function closeModal(){document.getElementById('modalbg').classList.remove('show')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function field(label,id,placeholder='',type='text',value=''){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" type="${type}" placeholder="${esc(placeholder)}" value="${esc(value)}"></div>`}
+function modalButtons(label='Save'){return `<div class="modalactions"><button class="btn light" onclick="closeModal()">Cancel</button><button class="btn" id="modalSubmit">${label}</button></div>`}
+function val(id){return document.getElementById(id)?.value||''}
+
+function openSale(pre=''){
+  modal('Create new sale',`<div class="formgrid">${field('Customer name','party','Customer / shop','text',pre)}${field('Total amount (৳)','total','0','number')}${field('Amount received (৳)','paid','0','number')}${field('Date','date',today(),'date',today())}</div>${modalButtons('Save sale')}`,()=>{
+    const total=+val('total'),paid=+val('paid');
+    if(!val('party').trim()||!(total>0)||paid<0||paid>total){toast('Enter customer, total, and paid between 0 and total');return}
+    const due=Math.max(0,total-paid);
+    db.sales.unshift({id:uid(),party:val('party').trim(),date:val('date')||today(),total,paid,due});
+    const c=db.customers.find(x=>x.name.toLowerCase()===val('party').trim().toLowerCase());
+    if(c)c.due+=due;
+    persist();closeModal();renderAll();toast('Sale saved');
+  });
+}
+function openPurchase(){
+  modal('Record purchase',`<div class="formgrid">${field('Supplier','party','Supplier name')}${field('Total amount (৳)','total','0','number')}${field('Amount paid (৳)','paid','0','number')}${field('Date','date',today(),'date',today())}</div>${modalButtons('Save purchase')}`,()=>{
+    const total=+val('total'),paid=+val('paid');
+    if(!val('party').trim()||!(total>0)||paid<0||paid>total){toast('Enter supplier, total, and paid between 0 and total');return}
+    const sp=db.suppliers.find(x=>x.name.toLowerCase()===val('party').trim().toLowerCase());if(sp)sp.due+=total-paid;
+    db.purchases.unshift({id:uid(),party:val('party').trim(),date:val('date')||today(),total,paid,due:Math.max(0,total-paid)});
+    persist();closeModal();renderAll();toast('Purchase saved');
+  });
+}
+const CATS=['Switches & sockets','LED lighting','Electrical protection','Accessories'];
+function catOptions(selected){return CATS.map(c=>`<option ${c===selected?'selected':''}>${c}</option>`).join('')}
+function openProduct(){
+  modal('Add product',`<div class="formgrid">${field('Product name','pname','e.g. LED bulb 12W')}${field('SKU / code','psku','TR-LED-12')}<div class="field"><label for="pcat">Category</label><select id="pcat">${catOptions(CATS[0])}</select></div>${field('Selling price (৳)','pprice','0','number')}${field('Purchase cost (৳)','pcost','0','number')}${field('Opening stock','pstock','0','number')}<div class="field"><label for="pdesc">Short description</label><textarea id="pdesc" rows="3" placeholder="Product description"></textarea></div><div class="field"><label for="pimages">Image URLs (one per line)</label><textarea id="pimages" rows="3" placeholder="https://..."></textarea></div></div>${modalButtons('Add product')}`,()=>{
+    if(!validProduct())return;
+    db.products.push({id:uid(),name:val('pname').trim(),sku:val('psku').trim(),cat:val('pcat'),price:+val('pprice')||0,cost:+val('pcost')||0,stock:+val('pstock')||0,emoji:'▤',description:val('pdesc'),images:val('pimages').split(/\n+/).map(x=>x.trim()).filter(Boolean)});
+    persist();closeModal();renderAll();toast('Product added');
+  });
+}
+function editProduct(id){
+  const p=db.products.find(x=>x.id===id);if(!p)return;
+  modal('Edit product',`<div class="formgrid">${field('Product name','pname','','text',p.name)}${field('SKU','psku','','text',p.sku)}<div class="field"><label for="pcat">Category</label><select id="pcat">${catOptions(p.cat)}</select></div>${field('Selling price (৳)','pprice','0','number',p.price)}${field('Purchase cost (৳)','pcost','0','number',p.cost)}${field('Stock quantity','pstock','0','number',p.stock)}<div class="field"><label for="pdesc">Description</label><textarea id="pdesc" rows="3">${esc(p.description||'')}</textarea></div><div class="field"><label for="pimages">Image URLs (one per line)</label><textarea id="pimages" rows="4">${esc((p.images||[]).join('\n'))}</textarea></div></div>${modalButtons('Update')}`,()=>{
+    if(!validProduct(p.id))return;p.name=val('pname').trim();p.sku=val('psku').trim();p.cat=val('pcat');p.price=+val('pprice')||0;p.cost=+val('pcost')||0;p.stock=+val('pstock')||0;p.description=val('pdesc');p.images=val('pimages').split(/\n+/).map(x=>x.trim()).filter(Boolean);
+    persist();closeModal();renderAll();toast('Product updated');
+  });
+}
+function quickSale(id){
+  const p=db.products.find(x=>x.id===id);if(!p)return;
+  openSale('');
+  requestAnimationFrame(()=>{
+    const content=document.getElementById('modalContent');if(!content)return;
+    content.insertAdjacentHTML('afterbegin',`<div class="notice">Selected: ${esc(p.name)} · Suggested price ${money(p.price)}. Add the customer and sale total above.</div>`);
+    const t=document.getElementById('total');if(t)t.value=p.price;
+  });
+}
+function openPerson(type){
+  const customer=type==='customer';
+  modal(customer?'Add customer':'Add supplier',`<div class="formgrid">${field('Name','pname','Name')}${field('Phone','pphone','01XXXXXXXXX')}${field('Address','paddress','Area, city')}</div>${modalButtons('Save')}`,()=>{
+    if(!val('pname').trim()){toast('Name is required');return}
+    const a=customer?db.customers:db.suppliers;
+    a.push({id:uid(),name:val('pname').trim(),phone:val('pphone'),address:val('paddress'),due:0});
+    persist();closeModal();renderAll();toast('Record saved');
+  });
+}
+function editPerson(type,id){
+  const a=type==='customers'?db.customers:db.suppliers,p=a.find(x=>x.id===id);if(!p)return;
+  modal('Edit '+(type==='customers'?'customer':'supplier'),`<div class="formgrid">${field('Name','pname','','text',p.name)}${field('Phone','pphone','','text',p.phone)}${field('Address','paddress','','text',p.address)}</div>${modalButtons('Update')}`,()=>{
+    if(!val('pname').trim()){toast('Name is required');return}p.name=val('pname').trim();p.phone=val('pphone');p.address=val('paddress');
+    persist();closeModal();renderAll();toast('Updated');
+  });
+}
+function openExpense(){
+  modal('Add expense',`<div class="formgrid">${field('Expense name','ename','e.g. Electricity bill')}${field('Category','ecat','Rent / Delivery / Utility')}${field('Amount (৳)','eamount','0','number')}${field('Date','edate',today(),'date',today())}</div>${modalButtons('Save expense')}`,()=>{
+    if(!val('ename').trim()||+val('eamount')<=0){toast('Enter expense and amount');return}
+    db.expenses.unshift({name:val('ename').trim(),cat:val('ecat'),date:val('edate')||today(),amount:+val('eamount')});
+    persist();closeModal();renderAll();toast('Expense saved');
+  });
+}
+function exportCSV(){
+  const rows=[['Type','ID','Party','Date','Total','Paid','Due'],...db.sales.map(x=>['Sale',x.id,x.party,x.date,x.total,x.paid,x.due]),...db.purchases.map(x=>['Purchase',x.id,x.party,x.date,x.total,x.paid,x.due]),...db.expenses.map(x=>['Expense','',x.name,x.date,x.amount,x.amount,0])];
+  const csv=rows.map(r=>r.map(v=>'"'+String(v??'').replace(/^[=+\-@]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\n');
+  save('dokan-khata-transactions.csv','\ufeff'+csv,'text/csv');toast('CSV exported');
+}
+document.getElementById('globalSearch').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){const q=e.target.value;go('products');document.getElementById('productSearch').value=q;renderProducts()}
+});
+
+function viewProduct(id){
+  const p=db.products.find(x=>x.id===id);if(!p)return;
+  const imgs=p.images||[];
+  const gallery=imgs.map((u,i)=>`<img src="${esc(u)}" alt="${esc(p.name)} photo ${i+1}" loading="lazy" onclick="const h=document.getElementById('heroProductImg');h.style.display='block';h.src=this.src" onerror="this.style.opacity='.25'">`).join('');
+  modal('Product details · '+p.name,`<div class="productdetail"><div class="heroimg"><span class="heroemoji">${esc(p.emoji||'▤')}</span>${imgs[0]?`<img id="heroProductImg" src="${esc(imgs[0])}" alt="${esc(p.name)}" onerror="this.style.display='none'">`:''}</div><div class="thumbs">${gallery||'<span>No product photos added</span>'}</div><div class="detailmeta"><span class="pill">TRANSTEC</span><span>${esc(p.sku)}</span><span>${esc(p.cat)}</span></div><p class="description">${esc(p.description||'No product description added yet.')}</p><div class="detailfacts"><div><small>Retail price</small><b>${money(p.price)}</b></div><div><small>Available stock</small><b>${p.stock} units</b></div><div><small>Purchase cost</small><b>${money(p.cost)}</b></div></div></div><div class="modalactions"><button class="btn light" onclick="closeModal()">Close</button><button class="btn" onclick="closeModal();go('pos');addToCart(${p.id})">Add to POS</button></div>`);
+}
+let cart=[];
+function renderPOSProducts(){
+  const q=(document.getElementById('posSearch')?.value||'').toLowerCase(),cat=document.getElementById('posCategory')?.value||'';
+  const a=db.products.filter(p=>(!q||(p.name+' '+p.sku+' '+p.cat).toLowerCase().includes(q))&&(!cat||p.cat===cat));
+  document.getElementById('posProducts').innerHTML=a.map(p=>`<button class="posproduct" onclick="addToCart(${p.id})" ${p.stock<=0?'disabled':''}><div class="posphoto"><span class="posemoji">${esc(p.emoji||'▤')}</span>${p.images?.[0]?`<img src="${esc(p.images[0])}" alt="" loading="lazy" onerror="this.style.display='none'">`:''}</div><b>${esc(p.name)}</b><small>${esc(p.sku)} · Stock ${p.stock}</small><strong>${money(p.price)}</strong></button>`).join('')||'<div class="empty">No matching items</div>';
+}
+function addToCart(id){
+  const p=db.products.find(x=>x.id===id),line=cart.find(x=>x.id===id);
+  if(!p||p.stock<=0){toast('Out of stock');return}
+  if(line){if(line.qty>=p.stock){toast('Cannot exceed available stock');return}line.qty++}
+  else cart.push({id:p.id,name:p.name,price:p.price,qty:1});
+  renderCart();
+}
+function changeQty(id,delta){
+  const l=cart.find(x=>x.id===id),p=db.products.find(x=>x.id===id);if(!l)return;
+  l.qty+=delta;
+  if(l.qty<=0)cart=cart.filter(x=>x.id!==id);
+  else if(l.qty>p.stock){l.qty=p.stock;toast('Stock limit reached')}
+  renderCart();
+}
+function clearCart(){cart=[];renderCart()}
+function renderCart(){
+  const el=document.getElementById('cartItems');if(!el)return;
+  el.innerHTML=cart.length?cart.map(l=>`<div class="cartline"><div class="cartname"><b>${esc(l.name)}</b><small>${money(l.price)} each</small></div><div class="qtyctrl"><button onclick="changeQty(${l.id},-1)" aria-label="Decrease quantity">−</button><b>${l.qty}</b><button onclick="changeQty(${l.id},1)" aria-label="Increase quantity">+</button></div><strong>${money(l.price*l.qty)}</strong></div>`).join(''):'<div class="empty">Your cart is empty. Add products to start a sale.</div>';
+  const sub=cart.reduce((n,l)=>n+l.price*l.qty,0);
+  const discount=Math.max(0,+document.getElementById('posDiscount')?.value||0);
+  const total=Math.max(0,sub-discount);
+  const paid=Math.max(0,+document.getElementById('posPaid')?.value||0);
+  document.getElementById('cartCount').textContent=cart.reduce((n,l)=>n+l.qty,0)+' items';
+  document.getElementById('cartSubtotal').textContent=money(sub);
+  document.getElementById('cartDiscount').textContent=money(discount);
+  document.getElementById('cartTotal').textContent=money(total);
+  document.getElementById('cartChange').textContent=money(Math.max(0,paid-total));
+  document.getElementById('cartDue').textContent=money(Math.max(0,total-paid));
+}
+function completePOS(){
+  if(!cart.length){toast('Add at least one product');return}
+  const sub=cart.reduce((n,l)=>n+l.price*l.qty,0);
+  const discount=Math.max(0,+val('posDiscount'));
+  if(discount>sub){toast('Discount cannot exceed subtotal');return}
+  const total=Math.max(0,sub-discount);
+  const paid=Math.max(0,+val('posPaid'));
+  if(paid<total&&!val('posCustomer').trim()){toast('Enter a customer name for a due sale');return}
+  for(const l of cart){const p=db.products.find(x=>x.id===l.id);if(!p||p.stock<l.qty){toast('Insufficient stock for '+l.name);return}}
+  const party=val('posCustomer').trim()||'Walk-in customer';
+  const sale={id:uid(),party,date:today(),total,paid:Math.min(paid,total),due:Math.max(0,total-paid),discount,items:cart.map(x=>({...x}))};
+  cart.forEach(l=>{const p=db.products.find(x=>x.id===l.id);if(p)p.stock-=l.qty});
+  db.sales.unshift(sale);
+  const c=db.customers.find(x=>x.name.toLowerCase()===party.toLowerCase());
+  if(c)c.due+=sale.due;
+  persist();
+  const receipt=`<!doctype html><html><head><meta charset="utf-8"><title>Receipt ${esc(sale.id)}</title><style>body{font:14px Arial;max-width:340px;margin:25px auto;color:#222}h2{text-align:center;margin-bottom:2px}p{text-align:center;color:#555;font-size:12px}table{width:100%;border-collapse:collapse}td{padding:7px 2px;border-bottom:1px dashed #ccc}.r{text-align:right}.total{font-weight:bold;font-size:17px}</style></head><body><h2>DOKAN KHATA</h2><p>Sales receipt · ${esc(sale.date)}<br>Invoice #${esc(sale.id)}<br>${esc(party)}</p><table>${sale.items.map(x=>`<tr><td>${esc(x.name)} × ${x.qty}</td><td class="r">${money(x.price*x.qty)}</td></tr>`).join('')}<tr><td>Subtotal</td><td class="r">${money(sub)}</td></tr><tr><td>Discount</td><td class="r">${money(discount)}</td></tr><tr class="total"><td>Total</td><td class="r">${money(total)}</td></tr><tr><td>Paid</td><td class="r">${money(sale.paid)}</td></tr><tr><td>Due</td><td class="r">${money(sale.due)}</td></tr><tr><td>Change</td><td class="r">${money(Math.max(0,paid-total))}</td></tr></table><p>Thank you for your business.</p><script>window.onload=()=>window.print()<\/script></body></html>`;
+  const w=window.Android?null:window.open('','_blank','width=420,height=650');
+  if(window.Android)Android.print(receipt.replace(/<script>.*<\\\/script>/,''));
+  if(w){w.document.write(receipt);w.document.close()}
+  else if(!window.Android)toast('Sale saved. Allow pop-ups to print the receipt.');
+  cart=[];
+  document.getElementById('posCustomer').value='';
+  const d=document.getElementById('posDiscount');if(d)d.value=0;
+  const p=document.getElementById('posPaid');if(p)p.value=0;
+  renderAll();toast('Sale completed and stock updated');
+}
+function validProduct(id){const n=val('pname').trim(),k=val('psku').trim().toLowerCase();
+if(!n||!k){toast('Name and SKU are required');return false}
+if(db.products.some(x=>x.id!==id&&String(x.sku).toLowerCase()===k)){toast('SKU already exists');return false}
+if(['pprice','pcost','pstock'].some(f=>+val(f)<0)||!Number.isInteger(+val('pstock'))){toast('Use non-negative values and whole stock');return false}return true}
+function del(t,i){modal('Delete record?',`<p>This cannot be undone.</p>${modalButtons('Delete')}`,()=>{if(t==='expenses')db[t].splice(i,1);else{const x=db[t].find(a=>a.id===i);if(x&&x.due>0&&t!=='products'){toast('Settle the balance first');return}db[t]=db[t].filter(a=>a.id!==i);if(t==='products')cart=cart.filter(a=>a.id!==i)}persist();closeModal();renderAll();toast('Deleted')})}
+function pay(t,i){const x=db[t].find(a=>a.id===i);modal('Record payment',`<div class="formgrid">${field('Amount (৳)','amt','','number',x.due)}</div>${modalButtons('Save')}`,()=>{let a=+val('amt');if(!(a>0)||a>x.due){toast('Enter an amount up to '+money(x.due));return}x.due-=a;
+const list=t==='customers'?db.sales:db.purchases;for(const v of [...list].reverse()){if(a>0&&v.due>0&&v.party.toLowerCase()===x.name.toLowerCase()){const m=Math.min(a,v.due);v.due-=m;v.paid+=m;a-=m}}persist();closeModal();renderAll();toast('Payment recorded')})}
+function save(name,text,type){if(window.Android){Android.save(name,text,type);return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+async function restore(f){if(!f)return;try{const d=JSON.parse(await f.text());if(!['products','customers','suppliers','sales','purchases','expenses'].every(k=>Array.isArray(d[k])))throw 0;localStorage.setItem('dokanKhataDemo',JSON.stringify(d));location.reload()}catch(e){toast('Invalid backup file')}}
+renderAll();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+</script>
+</body>
+</html>
