@@ -21,7 +21,7 @@ jobs:
           get https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin models/ai/whisper.bin
           gradle assembleRelease > log.txt 2>&1 || { grep -E "^e:|rror" log.txt | head -8 | sed "s/^/::error::/"; exit 1; }
           cp app/build/outputs/apk/release/app-release.apk DokanKhata-AI.apk
-      - run: gh release create v5.4.${{github.run_number}} DokanKhata.apk DokanKhata-AI.apk --title "Dokan Khata 5.4" ${{ github.ref != 'refs/heads/main' && '--prerelease --latest=false' || '' }} --target ${{github.sha}} --notes "Signed Android installer"
+      - run: gh release create v5.5.${{github.run_number}} DokanKhata.apk DokanKhata-AI.apk --title "Dokan Khata 5.5" ${{ github.ref != 'refs/heads/main' && '--prerelease --latest=false' || '' }} --target ${{github.sha}} --notes "Signed Android installer"
         env: {GH_TOKEN: "${{github.token}}"}
   web:
     if: github.ref == 'refs/heads/main'
