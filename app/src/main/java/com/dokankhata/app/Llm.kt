@@ -1,7 +1,12 @@
 package com.dokankhata.app
 import android.app.ActivityManager
 import android.content.Context
+import android.media.AudioFormat
+import android.media.AudioRecord
 import com.llamatik.library.platform.LlamaBridge
+import com.llamatik.library.platform.WhisperBridge
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
@@ -60,6 +65,77 @@ object Llm {
                 if (!loaded) "unknown" else LlamaBridge.generate(prompt(text.take(200).replace("<|", "")))
             } catch (e: Throwable) { "unknown" }
             out.accept(reply.substringBefore("<|"))
+        }
+    }
+
+    private var voiceLoaded = false
+    @Volatile private var recording = false
+    @Volatile private var installing = false
+    private fun voice(c: Context) = File(c.filesDir, "whisper.bin")
+    @JvmStatic fun voiceReady(c: Context) = voice(c).exists()
+
+    /** Unpacks models shipped inside the AI APK. */
+    @JvmStatic fun install(c: Context, note: Consumer<String>) {
+        val names = c.assets.list("ai") ?: return
+        val todo = listOf("qwen.gguf" to file(c), "whisper.bin" to voice(c)).filter { it.first in names && !it.second.exists() }
+        if (todo.isEmpty() || installing) return
+        if (c.filesDir.usableSpace < 900_000_000L) return note.accept("Free 900 MB of storage, then reopen the app to set up AI")
+        installing = true
+        Thread {
+            try {
+                note.accept("Setting up built-in AI, please wait")
+                for ((name, out) in todo) {
+                    val part = File(out.path + ".part")
+                    c.assets.open("ai/$name").use { i -> part.outputStream().use { i.copyTo(it, 1 shl 16) } }
+                    check(part.renameTo(out))
+                }
+                note.accept("Built-in AI is ready")
+            } catch (e: Exception) { note.accept("AI setup failed: ${e.message}") } finally { installing = false }
+        }.start()
+    }
+
+    private fun record(out: File) {
+        val rate = 16000
+        val size = maxOf(AudioRecord.getMinBufferSize(rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT), 3200)
+        val rec = AudioRecord(1, rate, AudioFormat.CHANNEL_IN_MONO, AudioFormat.ENCODING_PCM_16BIT, size)
+        val pcm = java.io.ByteArrayOutputStream()
+        val buf = ShortArray(1600)
+        var spoke = false
+        var quiet = 0
+        try {
+            rec.startRecording()
+            while (pcm.size() < rate * 2 * 15 && quiet < 20 && (spoke || pcm.size() < rate * 2 * 6)) {
+                val n = rec.read(buf, 0, buf.size)
+                if (n <= 0) break
+                val loud = (0 until n).sumOf { kotlin.math.abs(buf[it].toInt()) } / n > 700
+                if (loud) { spoke = true; quiet = 0 } else if (spoke) quiet++
+                val b = ByteBuffer.allocate(n * 2).order(ByteOrder.LITTLE_ENDIAN)
+                for (i in 0 until n) b.putShort(buf[i])
+                pcm.write(b.array())
+            }
+        } finally { rec.release() }
+        check(spoke) { "Heard nothing" }
+        val data = pcm.toByteArray()
+        val h = ByteBuffer.allocate(44).order(ByteOrder.LITTLE_ENDIAN)
+        h.put("RIFF".toByteArray()).putInt(36 + data.size).put("WAVEfmt ".toByteArray()).putInt(16).putShort(1).putShort(1)
+        h.putInt(rate).putInt(rate * 2).putShort(2).putShort(16).put("data".toByteArray()).putInt(data.size)
+        out.writeBytes(h.array() + data)
+    }
+
+    @JvmStatic fun listen(c: Context, lang: String, status: Consumer<String>, heard: Consumer<String>, fail: Consumer<String>) {
+        if (recording) return
+        recording = true
+        work.execute {
+            val wav = File(c.cacheDir, "speech.wav")
+            try {
+                status.accept("🎙 Listening…")
+                record(wav)
+                status.accept("Understanding… this can take a while")
+                if (!voiceLoaded) voiceLoaded = WhisperBridge.initModel(voice(c).absolutePath)
+                check(voiceLoaded) { "voice model did not load" }
+                val text = WhisperBridge.transcribeWav(wav.absolutePath, lang.take(2)).trim()
+                if (text.isEmpty() || text.startsWith("ERROR")) fail.accept("Could not understand") else heard.accept(text)
+            } catch (e: Throwable) { fail.accept("Voice: ${e.message}") } finally { wav.delete(); recording = false }
         }
     }
 

@@ -13,8 +13,13 @@ btn(()=>on()?'Memory on':'Memory off',()=>{localStorage.setItem('dkMem',on()?'of
 btn(()=>'Clear',()=>{localStorage.removeItem(KEY);log.innerHTML=''});
 if(A)btn(()=>A.aiReady()?'AI ready':'Get AI (~400 MB)',()=>{if(!A.aiReady())A.aiDownload()});
 log.before(bar);
+if(A){const off=()=>localStorage.getItem('dkVoice')!=='phone';A.offlineVoice(off());
+ if(A.voiceReady()||off())btn(()=>off()?'Voice: built-in':'Voice: phone',()=>{localStorage.setItem('dkVoice',off()?'phone':'built');A.offlineVoice(off())});setTimeout(()=>A.aiInstall(),1500)}
+const chips=document.createElement('div');chips.id='achips';
+for(const q of ['আজকের বিক্রি রিপোর্ট','বাকি কত','low stock','this month report']){const b=document.createElement('button');b.textContent=q;b.onclick=()=>ask_(q);chips.append(b)}
+log.after(chips);
 let waiting=0;
-window.aiNote=t=>{const d=document.createElement('div');d.className='amsg';d.textContent=t;log.append(d);d.scrollIntoView();bar.lastChild.textContent=A.aiReady()?'AI ready':t.slice(0,24)};
+window.aiNote=t=>{const d=document.createElement('div');d.className='amsg';d.textContent=t;log.append(d);d.scrollIntoView();[...bar.children].forEach(b=>{if(/AI/.test(b.textContent))b.textContent=A.aiReady()?'AI ready':'AI…'})};
 window.aiRewrite=raw=>{if(!A||!A.aiReady())return false;waiting=Date.now();aiNote('…');A.aiAsk(raw);return true};
 window.aiResult=t=>{if(!waiting||Date.now()-waiting>60000)return;waiting=0;const c=String(t).trim().split('\n')[0].slice(0,120);
  if(!c||/^(yes|ok|confirm|হ্যাঁ|হাঁ|জি|ঠিক আছে|unknown)\W*$/i.test(c))return aiNote('বুঝতে পারিনি · Not understood');ask_(c,true)};

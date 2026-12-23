@@ -1,3 +1,3 @@
-const C='dk-v11';
+const C='dk-v12';
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','assistant.js','assistant.css','polish.js','polish.css','ai.js','fresh.js','teal.js','smart.js','teal.css','hero.webp','fresh.css','img/bulb.webp','img/fan.webp','img/socket.webp','img/panel.webp','hero.webp','manifest.webmanifest','icon-192.png']))));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.location.origin))return;e.respondWith(fetch(e.request,{cache:'no-cache'}).then(r=>{if(r.ok){const x=r.clone();caches.open(C).then(c=>c.put(e.request,x))}return r}).catch(()=>caches.match(e.request)))});

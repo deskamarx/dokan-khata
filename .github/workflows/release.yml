@@ -12,7 +12,16 @@ jobs:
         with: {gradle-version: '8.11.1'}
       - run: echo "$KS" | base64 -d > app/release.jks && { gradle assembleRelease > log.txt 2>&1 || { grep -E "^e:|wrong|rror" log.txt | head -8 | sed "s/^/::error::/"; exit 1; }; } && cp app/build/outputs/apk/release/app-release.apk DokanKhata.apk
         env: {KS: "${{secrets.KS}}", KS_PASS: "${{secrets.KS_PASS}}"}
-      - run: gh release create v5.3.${{github.run_number}} DokanKhata.apk --title "Dokan Khata 5.3" ${{ github.ref != 'refs/heads/main' && '--prerelease --latest=false' || '' }} --target ${{github.sha}} --notes "Signed Android installer"
+      - name: Build AI edition with bundled models
+        env: {KS_PASS: "${{secrets.KS_PASS}}", FULL: "1"}
+        run: |
+          mkdir -p models/ai
+          get(){ sha=$(curl -sI "$1" | tr -d '\r"' | awk 'tolower($1)=="x-linked-etag:"{print $2}'); curl -fsSL --retry 3 "$1" -o "$2"; echo "$sha  $2" | sha256sum -c -; }
+          get https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf models/ai/qwen.gguf
+          get https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-small-q5_1.bin models/ai/whisper.bin
+          gradle assembleRelease > log.txt 2>&1 || { grep -E "^e:|rror" log.txt | head -8 | sed "s/^/::error::/"; exit 1; }
+          cp app/build/outputs/apk/release/app-release.apk DokanKhata-AI.apk
+      - run: gh release create v5.4.${{github.run_number}} DokanKhata.apk DokanKhata-AI.apk --title "Dokan Khata 5.4" ${{ github.ref != 'refs/heads/main' && '--prerelease --latest=false' || '' }} --target ${{github.sha}} --notes "Signed Android installer"
         env: {GH_TOKEN: "${{github.token}}"}
   web:
     if: github.ref == 'refs/heads/main'

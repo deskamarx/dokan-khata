@@ -39,6 +39,7 @@ public class MainActivity extends Activity {
  @Override public void onRequestPermissionsResult(int q,String[] p,int[] g){ if(q==3){if(g.length>0&&g[0]==0)hear();else js("heardError","Microphone permission denied");} }
  void js(String f,String v){web.evaluateJavascript(f+"("+org.json.JSONObject.quote(v)+")",null);}
  void hear(){
+  if(offline&&Llm.voiceReady(this)){Llm.listen(this,lang,m->runOnUiThread(()->js("aiNote",m)),t->runOnUiThread(()->js("heard",t)),e->runOnUiThread(()->js("heardError",e)));return;}
   if(!android.speech.SpeechRecognizer.isRecognitionAvailable(this)){js("heardError","No speech service on this phone. Type instead.");return;}
   if(ear!=null)ear.destroy(); ear=android.speech.SpeechRecognizer.createSpeechRecognizer(this);
   ear.setRecognitionListener(new android.speech.RecognitionListener(){
@@ -51,6 +52,10 @@ public class MainActivity extends Activity {
  @JavascriptInterface public void speak(String t,boolean bn){runOnUiThread(()->{
   if(tts==null){tts=new android.speech.tts.TextToSpeech(this,s->{});return;}
   tts.setLanguage(java.util.Locale.forLanguageTag(bn?"bn-BD":"en-US")); tts.speak(t,0,null,"a");});}
+ boolean offline=true;
+ @JavascriptInterface public void offlineVoice(boolean v){offline=v;}
+ @JavascriptInterface public boolean voiceReady(){return Llm.voiceReady(this);}
+ @JavascriptInterface public void aiInstall(){Llm.install(this,m->runOnUiThread(()->js("aiNote",m)));}
  @JavascriptInterface public boolean aiReady(){return Llm.ready(this);}
  @JavascriptInterface public void aiDownload(){Llm.download(this,m->runOnUiThread(()->js("aiNote",m)));}
  @JavascriptInterface public void aiAsk(String q){Llm.ask(this,q,r->runOnUiThread(()->js("aiResult",r)));}
