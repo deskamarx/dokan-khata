@@ -12,7 +12,7 @@ jobs:
         with: {gradle-version: '8.11.1'}
       - run: echo "$KS" | base64 -d > app/release.jks && { gradle assembleRelease > log.txt 2>&1 || { grep -E "^e:|wrong|rror" log.txt | head -8 | sed "s/^/::error::/"; exit 1; }; } && cp app/build/outputs/apk/release/app-release.apk DokanKhata.apk
         env: {KS: "${{secrets.KS}}", KS_PASS: "${{secrets.KS_PASS}}"}
-      - run: gh release create v5.0.${{github.run_number}} DokanKhata.apk --title "Dokan Khata 5.0 beta" ${{ github.ref != 'refs/heads/main' && '--prerelease --latest=false' || '' }} --target ${{github.sha}} --notes "Signed Android installer"
+      - run: gh release create v5.1.${{github.run_number}} DokanKhata.apk --title "Dokan Khata 5.1" ${{ github.ref != 'refs/heads/main' && '--prerelease --latest=false' || '' }} --target ${{github.sha}} --notes "Signed Android installer"
         env: {GH_TOKEN: "${{github.token}}"}
   web:
     if: github.ref == 'refs/heads/main'
