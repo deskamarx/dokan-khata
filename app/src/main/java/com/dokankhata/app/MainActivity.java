@@ -10,7 +10,7 @@ public class MainActivity extends Activity {
   web.getSettings().setJavaScriptEnabled(true); web.getSettings().setDomStorageEnabled(true);
   web.addJavascriptInterface(this,"Android");
   web.setWebViewClient(new WebViewClient(){
-   @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){return true;}});
+   @Override public boolean shouldOverrideUrlLoading(WebView v,WebResourceRequest r){if("wa.me".equals(r.getUrl().getHost()))try{startActivity(new Intent(Intent.ACTION_VIEW,r.getUrl()));}catch(Exception e){Toast.makeText(MainActivity.this,"WhatsApp unavailable",0).show();}return true;}});
   web.setWebChromeClient(new WebChromeClient(){
    @Override public boolean onShowFileChooser(WebView v,ValueCallback<Uri[]> c,FileChooserParams p){
     if(chooser!=null)chooser.onReceiveValue(null); chooser=c;
