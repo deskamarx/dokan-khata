@@ -24,6 +24,7 @@ function run(raw,fromAI){
  if(pending&&has(t,'^(yes|ok|confirm|হ্যাঁ|হাঁ|জি|ঠিক আছে)$')){const f=pending;pending=null;return f()}
  if(pending&&has(t,'^(no|cancel|না|বাতিল)$')){pending=null;return say(L('বাতিল করা হলো','Cancelled'))}
  pending=null;
+ if(window.smart&&smart(raw,{norm,find,ask,say,L}))return;
  const amt=re=>{const m=t.match(new RegExp('(?:'+re+') (?:is |of |৳ ?)?(\\d+)|(\\d+) (?:টাকা )?(?:'+re+')'));return m?+(m[1]||m[2]):null};
  if(has(t,'complete|checkout|বিল (করো|কর|শেষ)|বিক্রি (শেষ|সম্পন্ন)')){
   if(!cart.length)return say(L('কার্ট খালি','Cart is empty'));

@@ -213,7 +213,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     <button data-page="expenses"><span class="ico">◈</span>Expenses</button>
     <button data-page="reports"><span class="ico">▥</span>Reports</button>
   </nav>
-  <div class="sidebottom">BDT (৳)<br><br>Version 5.2 · Data stays on this device</div>
+  <div class="sidebottom">BDT (৳)<br><br>Version 5.3 · Data stays on this device</div>
 </aside>
 <main class="main">
   <header class="topbar">
@@ -583,6 +583,7 @@ async function restore(f){if(!f)return;try{const d=JSON.parse(await f.text());if
 renderAll();
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 </script>
+<script src="smart.js"></script>
 <script src="assistant.js"></script>
 <script src="polish.js"></script>
 <script src="ai.js"></script>

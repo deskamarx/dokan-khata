@@ -45,7 +45,7 @@ public class MainActivity extends Activity {
    public void onResults(Bundle b){java.util.ArrayList<String> r=b.getStringArrayList("results_recognition");if(r!=null&&!r.isEmpty())js("heard",r.get(0));else js("heardError","Heard nothing");}
    public void onError(int e){js("heardError","Voice error "+e+". For offline use, download this language in phone speech settings.");}
    public void onReadyForSpeech(Bundle b){} public void onBeginningOfSpeech(){} public void onRmsChanged(float f){} public void onBufferReceived(byte[] b){} public void onEndOfSpeech(){} public void onPartialResults(Bundle b){} public void onEvent(int t,Bundle b){}});
-  ear.startListening(new Intent("android.speech.action.RECOGNIZE_SPEECH").putExtra("android.speech.extra.LANGUAGE_MODEL","free_form").putExtra("android.speech.extra.LANGUAGE",lang).putExtra("android.speech.extra.PREFER_OFFLINE",true));
+  ear.startListening(new Intent("android.speech.action.RECOGNIZE_SPEECH").putExtra("android.speech.extra.LANGUAGE_MODEL","free_form").putExtra("android.speech.extra.LANGUAGE",lang).putExtra("android.speech.extra.PREFER_OFFLINE",true).putExtra("android.speech.extras.SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS",2500).putExtra("android.speech.extras.SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS",2500));
  }
   android.speech.tts.TextToSpeech tts;
  @JavascriptInterface public void speak(String t,boolean bn){runOnUiThread(()->{
