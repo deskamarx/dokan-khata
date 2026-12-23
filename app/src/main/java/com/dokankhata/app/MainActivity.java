@@ -6,7 +6,7 @@ public class MainActivity extends Activity {
  WebView web, printer; String pending; ValueCallback<Uri[]> chooser;
  @Override protected void onCreate(Bundle b){
   super.onCreate(b); web=new WebView(this); setContentView(web);
-  getWindow().setStatusBarColor(0xfff5f7fb); getWindow().getDecorView().setSystemUiVisibility(android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
+  getWindow().setStatusBarColor(0xffffc25e); getWindow().getDecorView().setSystemUiVisibility(android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR);
   web.getSettings().setJavaScriptEnabled(true); web.getSettings().setDomStorageEnabled(true);
   web.addJavascriptInterface(this,"Android");
   web.setWebViewClient(new WebViewClient(){

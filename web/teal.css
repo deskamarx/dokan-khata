@@ -1,0 +1,23 @@
+:root{--blue:#17655f;--blue2:#e3f1ef;--green:#17655f;--ink:#14302d;--gold:#f7ae3d;--page:#eef1f0}
+body{background:var(--page)}.sidebar{background:#fff}
+.card,.glass{background:#fff;border:0;backdrop-filter:none;box-shadow:0 8px 24px #0f3f3a12;border-radius:24px}
+.btn,.checkout{background:var(--blue);border-radius:16px}.btn.light{background:var(--blue2);color:var(--blue)}.btn.green{background:var(--blue)}
+.main>header{background:linear-gradient(135deg,#ffc25e,var(--gold));border-radius:0 0 30px 30px;padding:16px;margin-bottom:14px}
+#home>.fhead:first-child{background:linear-gradient(135deg,#ffc25e,var(--gold));border-radius:28px;padding:16px 14px}
+.fhead button{color:var(--blue)}
+.hero:not(.ai){background:linear-gradient(90deg,#12524df2,#1d7d7499),url(hero.webp) center/cover;border-radius:26px}
+.hero button{color:var(--blue)}.hero .ghost{color:#fff}.hero.ai{background:linear-gradient(120deg,#0d3f3b,#1d7d74)}
+.st.a,.st.b,.st.c,.st.d{background:#f3f6f5}.st.a{background:#fdefd6}
+.tile{background:#fff;color:var(--ink);justify-items:center;text-align:center;box-shadow:0 8px 20px #0f3f3a14}.tile.t1{background:var(--gold);color:#fff}
+.posproduct{display:flex;flex-direction:column;border:0;border-radius:22px;box-shadow:0 8px 22px #0f3f3a17;overflow:hidden}
+.posproduct::before{content:'🛒 Add to cart';order:9;margin-top:8px;background:var(--blue);color:#fff;border-radius:14px 14px 8px 8px;padding:9px;font-weight:700;font-size:12px;text-align:center}
+.posproduct:disabled::before{content:'Out of stock';background:#9aa8a6}
+#cats{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px}#cats button{flex:none;background:#fff;color:var(--ink);border-radius:18px;padding:12px 14px;font-weight:700;box-shadow:0 5px 14px #0f3f3a14}#cats button.on{background:var(--gold);color:#fff}
+.poscatalog select{display:none}#afab{background:var(--gold)}
+@media(max-width:760px){
+.bottomnav{background:#fff;backdrop-filter:none;border-radius:28px 28px 0 0;overflow:visible}
+.bottomnav button,.bottomnav button.active{background:none;color:#7b8a88}.bottomnav button.active{color:var(--blue)}
+.bottomnav button span,.bottomnav [data-page=pos] span{display:grid;place-items:center;width:44px;height:30px;margin:0 auto 2px;background:none;color:inherit;border-radius:50%;transition:transform .25s}
+.bottomnav button.active span{height:44px;background:var(--blue);color:#fff;transform:translateY(-20px);margin-bottom:-12px;box-shadow:0 0 0 7px var(--page)}
+}
+@media(max-width:760px){body.onpos.hascart #abill{bottom:calc(88px + env(safe-area-inset-bottom))}body.onpos.hascart #afab{bottom:calc(158px + env(safe-area-inset-bottom))}}
