@@ -1,0 +1,135 @@
+/* Dokan Khata — dark theme overrides. Light theme uses the existing styles. */
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#e7f0ee;--muted:#93a5a1;--line:#263533;--bg:#0d1413;--page:#0d1413;--card:#162120;
+  --blue:#2f978c;--blue2:#1b3431;--green:#2f978c;--red:#f07782;--amber:#e3a54a;--gold:#f7ae3d;
+  --shadow:0 12px 32px rgba(0,0,0,.38);
+}
+html[data-theme="dark"] body{background:linear-gradient(170deg,#0a1211,#0e1817 35%,#0c1615) fixed;color:var(--ink)}
+html[data-theme="dark"] .sidebar{background:#111b1a;border:0;border-right:1px solid var(--line)}
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .glass{background:#162120;border:1px solid #22312f;box-shadow:0 10px 28px rgba(0,0,0,.35);backdrop-filter:none}
+html[data-theme="dark"] .bottomnav{background:#111b1a;border:0;border-top:1px solid var(--line);box-shadow:0 -8px 22px rgba(0,0,0,.35)}
+html[data-theme="dark"] .navlabel{color:#7f9490}
+html[data-theme="dark"] .nav button{color:#a7b8b4}
+html[data-theme="dark"] .nav button:hover{background:#1b2a28;color:var(--ink)}
+html[data-theme="dark"] .nav button.active{background:var(--blue2);color:#6fd3c6}
+html[data-theme="dark"] .sidebottom{color:var(--muted);border-top-color:var(--line)}
+html[data-theme="dark"] .brand small{color:var(--muted)}
+html[data-theme="dark"] .main>header{background:linear-gradient(135deg,#1c2c2a,#101a19);border:1px solid #263a37;border-radius:0 0 30px 30px;color:var(--ink)}
+html[data-theme="dark"] #home>.fhead:first-child{background:linear-gradient(135deg,#1c2c2a,#101a19);border:1px solid #263a37;color:var(--ink)}
+html[data-theme="dark"] .eyebrow{color:#9ab0ab}
+
+/* Form controls */
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] .search input,
+html[data-theme="dark"] .toolbar input,
+html[data-theme="dark"] .toolbar select,
+html[data-theme="dark"] .field input,
+html[data-theme="dark"] .field select,
+html[data-theme="dark"] .field textarea{background:#111b1a;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder{color:#6f8581}
+html[data-theme="dark"] input:focus-visible,
+html[data-theme="dark"] select:focus-visible,
+html[data-theme="dark"] textarea:focus-visible,
+html[data-theme="dark"] button:focus-visible{outline-color:#4f8f87}
+html[data-theme="dark"] .btn{box-shadow:none;color:#fff}
+html[data-theme="dark"] .btn.light{background:#1b2a28;color:#cfe0dc;border:1px solid #2d403d}
+html[data-theme="dark"] .theme-toggle{color:#f7ae3d}
+html[data-theme="dark"] .chip,
+html[data-theme="dark"] .fhead .chip{background:#1b2a28;color:var(--ink);border:1px solid #2d403d;box-shadow:none}
+html[data-theme="dark"] .chip.theme-toggle{color:#f7ae3d}
+html[data-theme="dark"] .fhead button{color:#6fd3c6}
+
+/* Home */
+html[data-theme="dark"] .hero.ai{background:linear-gradient(120deg,#0c2b3f,#0d5a78,#118a9a)}
+html[data-theme="dark"] .frow{border-bottom-color:#ffffff12}
+html[data-theme="dark"] .st.a,
+html[data-theme="dark"] .st.b,
+html[data-theme="dark"] .st.c,
+html[data-theme="dark"] .st.d{background:#182422;border:1px solid #22312f}
+html[data-theme="dark"] .st.a{background:#152a21}
+html[data-theme="dark"] .st.b{background:#162536}
+html[data-theme="dark"] .st.c{background:#201f36}
+html[data-theme="dark"] .st.d{background:#2b2218}
+html[data-theme="dark"] .tile{background:#17211f;color:var(--ink);border:1px solid #263533;box-shadow:none}
+html[data-theme="dark"] .tile.t1{background:var(--gold);color:#2a1b04;border-color:transparent}
+html[data-theme="dark"] .tile.t2{background:#133026}
+html[data-theme="dark"] .tile.t3{background:#33250f}
+html[data-theme="dark"] .tile.t4{background:#261d3b}
+html[data-theme="dark"] .tile.t5{background:#0f2d35}
+html[data-theme="dark"] .tile.t6{background:#331722}
+html[data-theme="dark"] .item img{background:#f4f7fb}
+html[data-theme="dark"] #fsearch input{background:transparent}
+html[data-theme="dark"] .paym select{background:#111b1a;color:var(--ink);border-color:var(--line)}
+
+/* Stats, charts, tables */
+html[data-theme="dark"] .staticon{background:#1c2b29}
+html[data-theme="dark"] .avatar{background:#1b3431;color:#6fd3c6}
+html[data-theme="dark"] .positive{color:#6fd3c6}
+html[data-theme="dark"] .negative{color:#ff8d97}
+html[data-theme="dark"] .chart{background:repeating-linear-gradient(to bottom,transparent 0,transparent 46px,#1c2a28 47px);border-bottom-color:var(--line)}
+html[data-theme="dark"] .bar{background:linear-gradient(180deg,#66cdbf,#2f978c)}
+html[data-theme="dark"] .barcol small{color:#829692}
+html[data-theme="dark"] th{color:#8ca19d;border-bottom-color:var(--line)}
+html[data-theme="dark"] td{border-bottom-color:#1e2c2a}
+html[data-theme="dark"] tbody tr:hover{background:#192523}
+html[data-theme="dark"] .pill{background:#123328;color:#6fd3c6}
+html[data-theme="dark"] .pill.due{background:#3a2a15;color:#f0b25c}
+html[data-theme="dark"] .pill.low{background:#3a1c21;color:#ff8d97}
+html[data-theme="dark"] .notice{background:#2b2415;border-color:#4b3d21;color:#e6c07a}
+html[data-theme="dark"] .stats .card:hover{box-shadow:0 14px 34px rgba(0,0,0,.42)}
+html[data-theme="dark"] .quick button{background:#14201f;border-color:#22312f;color:var(--ink)}
+html[data-theme="dark"] .quick button:hover{border-color:#3f6b64;background:#1b2a28}
+
+/* Products & POS */
+html[data-theme="dark"] .prodbrand{color:#6fd3c6}
+html[data-theme="dark"] .stock{color:#6fd3c6}
+html[data-theme="dark"] .stock.low{color:#ff8d97}
+html[data-theme="dark"] .posproduct{background:#162120;color:var(--ink);border:1px solid #22312f}
+html[data-theme="dark"] .posproduct:hover{border-color:#3f6b64;box-shadow:0 10px 26px rgba(0,0,0,.35)}
+html[data-theme="dark"] .posproduct strong{color:#6fd3c6}
+html[data-theme="dark"] .posproduct:disabled::before{background:#40504d;color:#a9b8b4}
+html[data-theme="dark"] .qtyctrl button{background:#1b3431;color:#6fd3c6}
+html[data-theme="dark"] .billtotals .grand b{color:#6fd3c6}
+html[data-theme="dark"] #cats button{background:#1b2a28;color:var(--ink);border:1px solid #2d403d;box-shadow:none}
+html[data-theme="dark"] #cats button.on{background:var(--gold);color:#2a1b04;border-color:transparent}
+
+/* Product details, modal & menus */
+html[data-theme="dark"] .modalbg{background:#000b}
+html[data-theme="dark"] .modal{background:#14201f;color:var(--ink);border:1px solid #263533;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+html[data-theme="dark"] .close{background:#1c2b29;color:#b9cbc7}
+html[data-theme="dark"] .description,
+html[data-theme="dark"] .featurelist{color:#c3d2cf}
+html[data-theme="dark"] .brandbadge{background:#1b3431;color:#6fd3c6}
+html[data-theme="dark"] .sourcelink a{color:#6fd3c6}
+html[data-theme="dark"] .detailfacts div{background:#101a19}
+html[data-theme="dark"] .spectable th,
+html[data-theme="dark"] .spectable td{border-bottom-color:#22312f}
+html[data-theme="dark"] #more{background:#14201f;border:1px solid #263533;box-shadow:0 18px 50px rgba(0,0,0,.6)}
+html[data-theme="dark"] #more button{color:var(--ink)}
+html[data-theme="dark"] #more button:hover{background:#1b2a28}
+html[data-theme="dark"] .toast{background:#24322f;color:#f3f8f7;border:1px solid #334743}
+
+/* Assistant */
+html[data-theme="dark"] #apanel{background:#14201f;border:1px solid #263533;box-shadow:0 20px 60px rgba(0,0,0,.55)}
+html[data-theme="dark"] .amsg{background:#1c2a28;color:var(--ink)}
+html[data-theme="dark"] .amsg.me{background:#1b3f3b;color:#e7f0ee}
+html[data-theme="dark"] #achips button{background:var(--blue2);color:#6fd3c6}
+html[data-theme="dark"] #afab{color:#2a1b04}
+
+/* Login */
+html[data-theme="dark"] #login{background:linear-gradient(160deg,#2a2114,#0a1f1d 55%,#07110f)}
+html[data-theme="dark"] #login form{background:#14201f;border:1px solid #263533;box-shadow:0 20px 60px rgba(0,0,0,.5);color:var(--ink)}
+html[data-theme="dark"] #login input{background:#0f1918;color:var(--ink);border-color:#2a3b38}
+html[data-theme="dark"] #le{color:#ff8d97}
+
+@media(max-width:760px){
+  html[data-theme="dark"] .bottomnav{background:#111b1a}
+  html[data-theme="dark"] .bottomnav button,
+  html[data-theme="dark"] .bottomnav button.active{color:#829692}
+  html[data-theme="dark"] .bottomnav button.active{color:#6fd3c6}
+}

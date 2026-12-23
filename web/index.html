@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f7fb">
+<script>(function(){try{var t=localStorage.getItem('dkTheme');if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})();</script>
 <meta name="description" content="Dokan Khata — smart business manager for retail shops. Sales, POS, stock, customers, suppliers, expenses and reports.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -87,7 +88,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .products{grid-template-columns:repeat(4,minmax(0,1fr))}
 .product{overflow:hidden;padding:0}
 .prodimg{height:142px;background:linear-gradient(135deg,#eef2fa,#f9fbff);display:grid;place-items:center;position:relative}
-.prodimg img{width:100%;height:100%;object-fit:cover}
+.prodimg img{width:100%;height:100%;object-fit:contain;padding:6px;background:#f4f7fb}
 .prodemoji{font-size:54px;filter:drop-shadow(0 8px 8px #22334a18)}
 .demo{position:absolute;top:10px;left:10px;background:#fff;border:1px solid #e8edf4;border-radius:20px;padding:4px 8px;font-size:9px;font-weight:800;color:#69758a}
 .prodbody{padding:14px}
@@ -120,10 +121,10 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .posproduct{background:#fff;border:1px solid var(--line);border-radius:13px;padding:9px;text-align:left;display:grid;gap:5px;color:var(--ink);min-width:0;transition:.18s}
 .posproduct:hover{border-color:#a9bbff;transform:translateY(-2px);box-shadow:var(--shadow)}
 .posproduct:disabled{opacity:.45}
-.posphoto{height:85px;border-radius:9px;background:#f4f6fa;display:grid;place-items:center;overflow:hidden;position:relative}
+.posphoto{height:85px;border-radius:9px;background:#f4f7fb;display:grid;place-items:center;overflow:hidden;position:relative}
 .posemoji{font-size:29px;line-height:1}
-.posphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f4f6fa}
-.posproduct b{font-size:11px;line-height:1.3}
+.posphoto img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f4f7fb;padding:3px}
+.posproduct b{font-size:11px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:28px}
 .posproduct small{font-size:9px;color:var(--muted)}
 .posproduct strong{font-size:13px;color:var(--blue)}
 .posbill{position:sticky;top:16px}
@@ -145,17 +146,27 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .billtotals .grand b{font-size:19px;color:var(--blue)}
 .checkout{width:100%;margin-top:15px;padding:13px}
 .poshint{font-size:9px;color:var(--muted);margin-top:9px;line-height:1.5}
-.productdetail .heroimg{height:220px;background:#f5f7fb;border-radius:14px;display:grid;place-items:center;overflow:hidden;position:relative}
+.productdetail .heroimg{height:220px;background:#f4f7fb;border-radius:14px;display:grid;place-items:center;overflow:hidden;position:relative}
 .heroemoji{font-size:64px;opacity:.55}
-.heroimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f5f7fb}
+.heroimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#f4f7fb;padding:8px}
 .thumbs{display:flex;gap:8px;overflow:auto;padding:10px 0}
-.thumbs img{width:70px;height:65px;object-fit:contain;background:#f5f7fb;border:1px solid var(--line);border-radius:9px;padding:4px;cursor:pointer;flex:0 0 auto}
+.thumbs img{width:70px;height:65px;object-fit:contain;background:#f4f7fb;border:1px solid var(--line);border-radius:9px;padding:4px;cursor:pointer;flex:0 0 auto}
 .detailmeta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:10px;color:var(--muted)}
 .description{font-size:12px;line-height:1.6;color:#566277;white-space:pre-wrap}
 .detailfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .detailfacts div{background:#f6f8fc;border-radius:10px;padding:10px;display:grid;gap:4px}
 .detailfacts small{font-size:9px;color:var(--muted)}
 .detailfacts b{font-size:12px}
+.detailsec{margin-top:14px}
+.detailsec h4{margin:0 0 8px;font-size:12px;letter-spacing:.2px}
+.featurelist{margin:0;padding-left:18px;display:grid;gap:5px;font-size:12px;color:#566277;line-height:1.5}
+.brandbadge{background:var(--blue2);color:var(--blue);font-weight:800;padding:3px 8px;border-radius:20px}
+.spectable{white-space:normal;width:100%;font-size:12px}
+.spectable th{width:42%;padding:8px 10px;font-size:10px;letter-spacing:0;text-transform:none;color:var(--muted);border-bottom:1px solid var(--line);vertical-align:top;white-space:normal}
+.spectable td{padding:8px 10px;border-bottom:1px solid var(--line);white-space:normal;font-size:12px}
+.spectable tr:last-child th,.spectable tr:last-child td{border-bottom:0}
+.sourcelink{margin:12px 0 0;font-size:11px}
+.sourcelink a{color:var(--blue);font-weight:700;text-decoration:none}
 @media(max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.products{grid-template-columns:repeat(3,1fr)}.main{padding:22px}.dashgrid{grid-template-columns:1fr 1fr}}
 @media(max-width:1000px){.poslayout{grid-template-columns:1fr}.posbill{position:static}.posproducts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){
@@ -196,6 +207,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 <link rel="stylesheet" href="polish.css">
 <link rel="stylesheet" href="fresh.css">
 <link rel="stylesheet" href="teal.css">
+<link rel="stylesheet" href="theme.css">
 </head>
 <body>
 <div class="app">
@@ -213,13 +225,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     <button data-page="expenses"><span class="ico">◈</span>Expenses</button>
     <button data-page="reports"><span class="ico">▥</span>Reports</button>
   </nav>
-  <div class="sidebottom">BDT (৳)<br><br>Version 5.5 · Data stays on this device</div>
+  <div class="sidebottom"><button class="btn light theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle theme">🌙</button><br><br>BDT (৳)<br><br>Version 5.6 · Data stays on this device</div>
 </aside>
 <main class="main">
   <header class="topbar">
     <div><div class="eyebrow" id="crumb">WORKSPACE / OVERVIEW</div><h1 id="pageTitle">Good day, business owner 👋</h1></div>
     <div class="actions">
       <div class="search"><span aria-hidden="true">⌕</span><input id="globalSearch" placeholder="Search anything..." aria-label="Global search"></div>
+      <button class="btn light theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle theme">🌙</button>
       <button class="btn" onclick="go('pos')">＋ New sale</button>
     </div>
   </header>
@@ -241,14 +254,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
       </div></div>
     </div>
     <div class="card tablecard"><div class="cardtitle"><h3>Recent transactions</h3><button class="btn light" onclick="go('sales')">View all</button></div><div class="tablewrap"><table><thead><tr><th>Transaction</th><th>Party</th><th>Date</th><th>Amount</th><th>Status</th></tr></thead><tbody id="recentRows"></tbody></table></div></div>
-    <div class="notice" style="margin-top:15px;margin-bottom:0">New here? The products and records shown are samples. Replace them with your own, or erase them from the menu before real use.</div>
+    <div class="notice" style="margin-top:15px;margin-bottom:0">The product catalogue is preloaded from the official Transtec catalogue with indicative demo prices and stock. Review and edit prices/stock before real use; records are local sample data.</div>
   </section>
 
   <section class="section" id="products">
     <div class="toolbar">
       <input id="productSearch" placeholder="Search product / SKU..." oninput="renderProducts()" aria-label="Search products">
       <select id="categoryFilter" onchange="renderProducts()" aria-label="Filter by category">
-        <option value="">All categories</option><option>Switches & sockets</option><option>LED lighting</option><option>Electrical protection</option><option>Accessories</option>
+        <option value="">All categories</option><option>Switches & sockets</option><option>LED lighting</option><option>Electrical protection</option><option>Accessories</option><option>Professional lighting</option><option>Home appliances</option>
       </select>
       <button class="btn" onclick="openProduct()">＋ Add product</button>
     </div>
@@ -262,7 +275,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
         <div class="toolbar">
           <input id="posSearch" placeholder="Search product, SKU or category..." oninput="renderPOSProducts()" aria-label="Search POS products">
           <select id="posCategory" onchange="renderPOSProducts()" aria-label="Filter POS by category">
-            <option value="">All categories</option><option>Switches & sockets</option><option>LED lighting</option><option>Electrical protection</option><option>Accessories</option>
+            <option value="">All categories</option><option>Switches & sockets</option><option>LED lighting</option><option>Electrical protection</option><option>Accessories</option><option>Professional lighting</option><option>Home appliances</option>
           </select>
         </div>
         <div class="grid posproducts" id="posProducts"></div>
@@ -308,37 +321,51 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 <div class="modalbg" id="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalhead"><h3 id="modalTitle">New entry</h3><button class="close" onclick="closeModal()" aria-label="Close dialog">×</button></div><div id="modalContent"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="catalog.js"></script>
 <script>
 const money=n=>'৳ '+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});
 const ymd=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10);
 const today=()=>ymd(new Date());
 const uid=()=>Date.now()*1000+Math.floor(Math.random()*1000);
 
+const CATALOG_VERSION=window.TRANSTEC_CATALOG_VERSION||'tscat-2025-11';
+const LEGACY_DEMO_SKUS=['CS-01','OS-3G-1W','GL16-PEARL','BRIGHT-15W','BRIGHT-18W','PANEL-06W','BATTEN-20','DP-CB-DEMO','LAMP-HOLDER','OS-10P','PS-FAN-REG','FLOODLIGHT-DEMO'].map(s=>s.toLowerCase());
+function catalogProduct(p){return {...p,images:(p.images||[]).slice(),features:(p.features||[]).slice(),specs:(p.specs||[]).map(s=>s.slice())}}
 function seedDB(){return{
-products:[
-{id:1,name:'Cosmo 1-Gang 1-Way Switch',sku:'CS-01',cat:'Switches & sockets',price:120,cost:82,stock:45,emoji:'🔘',description:'Transtec Cosmo Series modular 1-gang, 1-way wall switch. Sample catalogue entry; confirm exact rating and code with the current product pack.',images:['https://gadgetforbd.com/wp-content/uploads/2025/12/1-GANG-1-WAY-SWITCH-scaled-1.png','https://www.transteclighting.com/wp-content/uploads/2025/05/Piano-Series-1.png','https://www.transteclighting.com/wp-content/uploads/2025/06/Transtec_OSLO-Series_-Three-Gang-one-Way.png']},
-{id:2,name:'Oslo Series 3-Gang 1-Way Switch',sku:'OS-3G-1W',cat:'Switches & sockets',price:195,cost:138,stock:32,emoji:'🔘',description:'Transtec Oslo Series three-gang, one-way switch assembly with contemporary faceplate. Image gallery contains branded series views.',images:['https://www.transteclighting.com/wp-content/uploads/2025/06/Transtec_OSLO-Series_-Three-Gang-one-Way.png','https://www.transteclighting.com/wp-content/uploads/2025/05/Piano-Series-1.png']},
-{id:3,name:'Pearl Series 5-Pin Multi-Function Socket',sku:'GL16-PEARL',cat:'Switches & sockets',price:545,cost:158,stock:26,emoji:'🔌',description:'Transtec Pearl Series 5-pin multi-function socket. Retail listing identifies model GL16; verify the exact code/finish before ordering.',images:['https://static-01.daraz.com.bd/p/19da90b5fa40c4d78d95a08111eaed97.png','https://www.transteclighting.com/wp-content/uploads/2025/06/Transtec_OSLO-Series_10-Pin-Multi-Function-Socket.png','https://www.transteclighting.com/wp-content/uploads/2025/05/3248-16_May_23_TEL_Transtec_E-commerce-Thumbnail_Gold_5pin.png']},
-{id:4,name:'Bright LED Bulb 15W',sku:'BRIGHT-15W',cat:'LED lighting',price:180,cost:125,stock:60,emoji:'💡',description:'Transtec Bright CDL LED bulb, screw base, 15W. Brand product listing shows a bulb and branded retail carton; confirm base type and colour temperature.',images:['https://i.chaldn.com/_mpimage/transtec-bright-cdl-led-bulb-screw-15-watt-1-pcs?q=best&src=https%3A%2F%2Feggyolk.chaldal.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D96264&v=1','https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png']},
-{id:5,name:'Bright LED Bulb 18W',sku:'BRIGHT-18W',cat:'LED lighting',price:260,cost:188,stock:38,emoji:'💡',description:'Transtec Bright LED bulb 18W shown with branded packaging. Confirm exact variant, base and colour temperature from the carton.',images:['https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png','https://i.chaldn.com/_mpimage/transtec-bright-cdl-led-bulb-screw-15-watt-1-pcs?q=best&src=https%3A%2F%2Feggyolk.com%2Fapi%2FPicture%2FRaw%3FpictureId%3D96264&v=1']},
-{id:6,name:'LED Panel Light 6W',sku:'PANEL-06W',cat:'LED lighting',price:320,cost:238,stock:18,emoji:'◉',description:'Transtec LED panel-light category sample. This gallery uses Transtec lighting range imagery; exact panel model and wattage should be confirmed.',images:['https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png','https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png']},
-{id:7,name:'LED Batten / Linear Light',sku:'BATTEN-20',cat:'LED lighting',price:490,cost:365,stock:14,emoji:'▱',description:'Transtec linear/batten lighting category sample. Confirm wattage, length, colour temperature and exact product code before quoting.',images:['https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png','https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png']},
-{id:8,name:'Transtec Double-Pole Circuit Breaker',sku:'DP-CB-DEMO',cat:'Electrical protection',price:390,cost:285,stock:21,emoji:'⚡',description:'Transtec-branded double-pole circuit breaker product image. Verify current rating, breaking capacity and applicable standard from the actual device label.',images:['https://www.transteclighting.com/wp-content/uploads/2025/05/3259-2_May_23_TEL_Transtec_E-commerce-Thumbnail_Circuit-Breaker_DP.png','https://www.transteclighting.com/wp-content/uploads/2025/05/3248-16_May_23_TEL_Transtec_E-commerce-Thumbnail_Gold_5pin.png']},
-{id:9,name:'Transtec Lamp Holder',sku:'LAMP-HOLDER',cat:'Accessories',price:55,cost:32,stock:75,emoji:'◉',description:'Lamp-holder category sample for the Transtec electrical accessories catalogue. Image is a category reference, not a confirmed model-specific packshot.',images:['https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png','https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png']},
-{id:10,name:'Oslo Series 10-Pin Multi-Function Socket',sku:'OS-10P',cat:'Accessories',price:450,cost:330,stock:9,emoji:'🔌',description:'Transtec Oslo Series 10-pin multi-function socket shown with matching packaging. Verify exact product specification and model code.',images:['https://www.transteclighting.com/wp-content/uploads/2025/06/Transtec_OSLO-Series_10-Pin-Multi-Function-Socket.png','https://static-01.daraz.com.bd/p/19da90b5fa40c4d78d95a08111eaed97.png']},
-{id:11,name:'Piano Series Fan Regulator',sku:'PS-FAN-REG',cat:'Switches & sockets',price:280,cost:205,stock:5,emoji:'◌',description:'Transtec Piano Series modular fan-control accessory category reference. Confirm the specific regulator type and electrical rating.',images:['https://www.transteclighting.com/wp-content/uploads/2025/05/Piano-Series-1.png','https://www.transteclighting.com/wp-content/uploads/2025/06/Transtec_OSLO-Series_-Three-Gang-one-Way.png']},
-{id:12,name:'LED Floodlight',sku:'FLOODLIGHT-DEMO',cat:'LED lighting',price:1250,cost:940,stock:7,emoji:'🔦',description:'Transtec lighting range category sample. Confirm actual wattage, IP rating, beam angle and model code before purchase or sale.',images:['https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png','https://www.transteclighting.com/wp-content/uploads/2025/05/Bright-LED-Bulb-Cover.png']}
-],
-customers:[{id:1,name:'Rahim Electric Store',phone:'01700-000001',address:'Mirpur, Dhaka',due:850},{id:2,name:'Sadia Enterprise',phone:'01800-000002',address:'Uttara, Dhaka',due:0},{id:3,name:'M/S Noor Traders',phone:'01900-000003',address:'Mohammadpur, Dhaka',due:1200}],
-suppliers:[{id:1,name:'Transtec BD — Demo Supplier',phone:'',address:'Demo supplier record',due:0},{id:2,name:'Local Electrical Wholesale',phone:'',address:'Dhaka',due:0}],
-sales:[{id:1001,party:'Rahim Electric Store',date:today(),total:2850,paid:2000,due:850},{id:1002,party:'Sadia Enterprise',date:today(),total:1640,paid:1640,due:0}],
-purchases:[{id:2001,party:'Transtec BD — Demo Supplier',date:today(),total:12500,paid:10000,due:2500}],
-expenses:[{name:'Shop rent',cat:'Rent',date:today(),amount:8000},{name:'Transport',cat:'Delivery',date:today(),amount:450}]
+ catalogVersion:CATALOG_VERSION,
+ products:(window.TRANSTEC_CATALOG||[]).map(catalogProduct),
+ customers:[{id:1,name:'Rahim Electric Store',phone:'01700-000001',address:'Mirpur, Dhaka',due:850},{id:2,name:'Sadia Enterprise',phone:'01800-000002',address:'Uttara, Dhaka',due:0},{id:3,name:'M/S Noor Traders',phone:'01900-000003',address:'Mohammadpur, Dhaka',due:1200}],
+ suppliers:[{id:1,name:'Transtec BD — Demo Supplier',phone:'',address:'Demo supplier record',due:0},{id:2,name:'Local Electrical Wholesale',phone:'',address:'Dhaka',due:0}],
+ sales:[{id:1001,party:'Rahim Electric Store',date:today(),total:2850,paid:2000,due:850},{id:1002,party:'Sadia Enterprise',date:today(),total:1640,paid:1640,due:0}],
+ purchases:[{id:2001,party:'Transtec BD — Demo Supplier',date:today(),total:12500,paid:10000,due:2500}],
+ expenses:[{name:'Shop rent',cat:'Rent',date:today(),amount:8000},{name:'Transport',cat:'Delivery',date:today(),amount:450}]
 }}
-let db=seedDB();
-try{const saved=localStorage.getItem('dokanKhataDemo');if(saved){const p=JSON.parse(saved);if(p&&typeof p==='object')db=p}}catch(e){}
+let db=seedDB(),hadSaved=false;
+try{const saved=localStorage.getItem('dokanKhataDemo');if(saved){const p=JSON.parse(saved);if(p&&typeof p==='object'){db=p;hadSaved=true}}}catch(e){}
 ['products','customers','suppliers','sales','purchases','expenses'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
-db.products.forEach(p=>{if(!Array.isArray(p.images))p.images=[];p.description=p.description||'Transtec electrical product sample. Confirm exact model specifications before sale.';p.emoji=p.emoji||'▤';p.stock=Number(p.stock)||0;p.price=Number(p.price)||0;p.cost=Number(p.cost)||0});
+if(hadSaved&&db.catalogVersion!==CATALOG_VERSION){
+ const catalog=window.TRANSTEC_CATALOG||[];
+ if(db.products.length){
+   const legacy=new Set(LEGACY_DEMO_SKUS);
+   db.products=db.products.filter(p=>!legacy.has(String(p.sku||'').toLowerCase()));
+   const have=new Set(db.products.map(p=>String(p.sku||'').toLowerCase()));
+   const bySku=new Map(catalog.map(cp=>[cp.sku.toLowerCase(),cp]));
+   catalog.forEach(cp=>{const k=cp.sku.toLowerCase();if(!have.has(k)){db.products.push(catalogProduct(cp));have.add(k)}});
+   db.products.forEach(p=>{
+     const cp=bySku.get(String(p.sku||'').toLowerCase());
+     if(!cp)return;
+     if(!p.images||!p.images.length)p.images=cp.images.slice();
+     if(!Array.isArray(p.features))p.features=cp.features.slice();
+     if(!Array.isArray(p.specs))p.specs=cp.specs.map(s=>s.slice());
+     if(!p.source)p.source=cp.source;
+     if(!p.brand)p.brand=cp.brand;
+     if(!p.series&&cp.series)p.series=cp.series;
+   });
+ }
+ db.catalogVersion=CATALOG_VERSION;
+ try{localStorage.setItem('dokanKhataDemo',JSON.stringify(db))}catch(e){}
+}
+db.products.forEach(p=>{if(!Array.isArray(p.images))p.images=[];p.description=p.description||'Transtec electrical product sample. Confirm exact model specifications before sale.';p.emoji=p.emoji||'▤';p.stock=Number(p.stock)||0;p.price=Number(p.price)||0;p.cost=Number(p.cost)||0;if(!Array.isArray(p.features))p.features=[];if(!Array.isArray(p.specs))p.specs=[];p.brand=p.brand||'';p.series=p.series||'';p.source=p.source||''});
 db.sales.forEach(s=>{s.total=Number(s.total)||0;s.paid=Number(s.paid)||0;s.due=Number(s.due)||0});
 db.purchases.forEach(s=>{s.total=Number(s.total)||0;s.paid=Number(s.paid)||0;s.due=Number(s.due)||0});
 db.customers.forEach(s=>s.due=Number(s.due)||0);
@@ -382,10 +409,10 @@ function renderDashboard(){
 }
 function renderProducts(){
   const q=(document.getElementById('productSearch')?.value||'').toLowerCase(),cat=document.getElementById('categoryFilter')?.value||'';
-  const a=db.products.filter(p=>(!q||(p.name+' '+p.sku+' '+(p.description||'')).toLowerCase().includes(q))&&(!cat||p.cat===cat));
+  const a=db.products.filter(p=>(!q||(p.name+' '+p.sku+' '+p.cat+' '+(p.series||'')+' '+(p.brand||'')+' '+(p.description||'')).toLowerCase().includes(q))&&(!cat||p.cat===cat));
   document.getElementById('productGrid').innerHTML=a.map(p=>{
     const img=p.images?.[0];
-    return `<article class="card product"><div class="prodimg" onclick="viewProduct(${p.id})" style="cursor:pointer">${img?`<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`:''}<span class="prodemoji" style="${img?'display:none':''}">${esc(p.emoji||'▤')}</span><span class="demo">PHOTO</span></div><div class="prodbody"><div class="prodbrand">${esc(p.cat.toUpperCase())}</div><div class="prodname">${esc(p.name)}</div><div class="prodmeta">${esc(p.sku)} · ${p.images?.length||0} gallery images</div><div class="prodprice"><strong>${money(p.price)}</strong><span class="stock ${p.stock<10?'low':''}">${p.stock} in stock</span></div><div style="display:flex;gap:7px;margin-top:12px"><button class="btn light" style="font-size:10px;padding:7px 9px" onclick="viewProduct(${p.id})">Details & photos</button><button class="btn" style="font-size:10px;padding:7px 9px" onclick="editProduct(${p.id})">Edit</button><button class="btn light" style="font-size:10px" onclick="del('products',${p.id})">Delete</button></div></div></article>`;
+    return `<article class="card product"><div class="prodimg" onclick="viewProduct(${p.id})" style="cursor:pointer">${img?`<img src="${esc(img)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">`:''}<span class="prodemoji" style="${img?'display:none':''}">${esc(p.emoji||'▤')}</span><span class="demo">${esc(p.brand?p.brand.toUpperCase():'PHOTO')}</span></div><div class="prodbody"><div class="prodbrand">${esc(p.cat.toUpperCase())}</div><div class="prodname">${esc(p.name)}</div><div class="prodmeta">${esc(p.sku)} · ${p.images?.length||0} photos</div><div class="prodprice"><strong>${money(p.price)}</strong><span class="stock ${p.stock<10?'low':''}">${p.stock} in stock</span></div><div style="display:flex;gap:7px;margin-top:12px"><button class="btn light" style="font-size:10px;padding:7px 9px" onclick="viewProduct(${p.id})">Details & photos</button><button class="btn" style="font-size:10px;padding:7px 9px" onclick="editProduct(${p.id})">Edit</button><button class="btn light" style="font-size:10px" onclick="del('products',${p.id})">Delete</button></div></div></article>`;
   }).join('')||'<div class="empty">No matching products</div>';
 }
 function renderTransactions(type){
@@ -446,7 +473,7 @@ function openPurchase(){
     persist();closeModal();renderAll();toast('Purchase saved');
   });
 }
-const CATS=['Switches & sockets','LED lighting','Electrical protection','Accessories'];
+const CATS=['Switches & sockets','LED lighting','Electrical protection','Accessories','Professional lighting','Home appliances'];
 function catOptions(selected){return CATS.map(c=>`<option ${c===selected?'selected':''}>${c}</option>`).join('')}
 function openProduct(){
   modal('Add product',`<div class="formgrid">${field('Product name','pname','e.g. LED bulb 12W')}${field('SKU / code','psku','TR-LED-12')}<div class="field"><label for="pcat">Category</label><select id="pcat">${catOptions(CATS[0])}</select></div>${field('Selling price (৳)','pprice','0','number')}${field('Purchase cost (৳)','pcost','0','number')}${field('Opening stock','pstock','0','number')}<div class="field"><label for="pdesc">Short description</label><textarea id="pdesc" rows="3" placeholder="Product description"></textarea></div><div class="field"><label for="pimages">Image URLs (one per line)</label><textarea id="pimages" rows="3" placeholder="https://..."></textarea></div></div>${modalButtons('Add product')}`,()=>{
@@ -506,13 +533,19 @@ document.getElementById('globalSearch').addEventListener('keydown',e=>{
 function viewProduct(id){
   const p=db.products.find(x=>x.id===id);if(!p)return;
   const imgs=p.images||[];
-  const gallery=imgs.map((u,i)=>`<img src="${esc(u)}" alt="${esc(p.name)} photo ${i+1}" loading="lazy" onclick="const h=document.getElementById('heroProductImg');h.style.display='block';h.src=this.src" onerror="this.style.opacity='.25'">`).join('');
-  modal('Product details · '+p.name,`<div class="productdetail"><div class="heroimg"><span class="heroemoji">${esc(p.emoji||'▤')}</span>${imgs[0]?`<img id="heroProductImg" src="${esc(imgs[0])}" alt="${esc(p.name)}" onerror="this.style.display='none'">`:''}</div><div class="thumbs">${gallery||'<span>No product photos added</span>'}</div><div class="detailmeta"><span>${esc(p.sku)}</span><span>${esc(p.cat)}</span></div><p class="description">${esc(p.description||'No product description added yet.')}</p><div class="detailfacts"><div><small>Retail price</small><b>${money(p.price)}</b></div><div><small>Available stock</small><b>${p.stock} units</b></div><div><small>Purchase cost</small><b>${money(p.cost)}</b></div></div></div><div class="modalactions"><button class="btn light" onclick="closeModal()">Close</button><button class="btn" onclick="closeModal();go('pos');addToCart(${p.id})">Add to POS</button></div>`);
+  const feats=Array.isArray(p.features)?p.features:[];
+  const specs=Array.isArray(p.specs)?p.specs:[];
+  const gallery=imgs.map((u,i)=>`<img src="${esc(u)}" alt="${esc(p.name)} photo ${i+1}" loading="lazy" onclick="const h=document.getElementById('heroProductImg');if(h){h.style.display='block';h.src=this.src}" onerror="this.style.opacity='.25'">`).join('');
+  const meta=[p.brand?`<span class="brandbadge">${esc(p.brand)}</span>`:'',p.series?`<span>${esc(p.series)}</span>`:'',`<span>${esc(p.sku)}</span>`,`<span>${esc(p.cat)}</span>`].filter(Boolean).join('');
+  const features=feats.length?`<div class="detailsec"><h4>Key features</h4><ul class="featurelist">${feats.map(f=>`<li>${esc(f)}</li>`).join('')}</ul></div>`:'';
+  const specTable=specs.length?`<div class="detailsec"><h4>Specifications</h4><div class="tablewrap"><table class="spectable"><tbody>${specs.map(x=>`<tr><th>${esc(x[0])}</th><td>${esc(x[1])}</td></tr>`).join('')}</tbody></table></div></div>`:'';
+  const source=p.source?`<p class="sourcelink"><a href="${esc(p.source)}" target="_blank" rel="noopener">Official Transtec catalogue page ↗</a></p>`:'';
+  modal('Product details · '+p.name,`<div class="productdetail"><div class="heroimg"><span class="heroemoji">${esc(p.emoji||'▤')}</span>${imgs[0]?`<img id="heroProductImg" src="${esc(imgs[0])}" alt="${esc(p.name)}" onerror="this.style.display='none'">`:''}</div><div class="thumbs">${gallery||'<span>No product photos added</span>'}</div><div class="detailmeta">${meta}</div><p class="description">${esc(p.description||'No product description added yet.')}</p>${features}${specTable}${source}<div class="detailfacts"><div><small>Retail price (indicative)</small><b>${money(p.price)}</b></div><div><small>Available stock</small><b>${p.stock} units</b></div><div><small>Purchase cost</small><b>${money(p.cost)}</b></div></div></div><div class="modalactions"><button class="btn light" onclick="closeModal()">Close</button><button class="btn" onclick="closeModal();go('pos');addToCart(${p.id})">Add to POS</button></div>`);
 }
 let cart=[];
 function renderPOSProducts(){
   const q=(document.getElementById('posSearch')?.value||'').toLowerCase(),cat=document.getElementById('posCategory')?.value||'';
-  const a=db.products.filter(p=>(!q||(p.name+' '+p.sku+' '+p.cat).toLowerCase().includes(q))&&(!cat||p.cat===cat));
+  const a=db.products.filter(p=>(!q||(p.name+' '+p.sku+' '+p.cat+' '+(p.series||'')).toLowerCase().includes(q))&&(!cat||p.cat===cat));
   document.getElementById('posProducts').innerHTML=a.map(p=>`<button class="posproduct" onclick="addToCart(${p.id})" ${p.stock<=0?'disabled':''}><div class="posphoto"><span class="posemoji">${esc(p.emoji||'▤')}</span>${p.images?.[0]?`<img src="${esc(p.images[0])}" alt="" loading="lazy" onerror="this.style.display='none'">`:''}</div><b>${esc(p.name)}</b><small>${esc(p.sku)} · Stock ${p.stock}</small><strong>${money(p.price)}</strong></button>`).join('')||'<div class="empty">No matching items</div>';
 }
 function addToCart(id){
@@ -590,6 +623,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.s
 <script src="fresh.js"></script>
 <script src="teal.js"></script>
 <script src="webai.js"></script>
+<script src="theme.js"></script>
 <script src="auth.js"></script>
 </body>
 </html>
