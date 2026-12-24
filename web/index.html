@@ -208,6 +208,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 <link rel="stylesheet" href="fresh.css">
 <link rel="stylesheet" href="teal.css">
 <link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="v6.css">
 </head>
 <body>
 <div class="app">
@@ -225,7 +226,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     <button data-page="expenses"><span class="ico">◈</span>Expenses</button>
     <button data-page="reports"><span class="ico">▥</span>Reports</button>
   </nav>
-  <div class="sidebottom"><button class="btn light theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle theme">🌙</button><br><br>BDT (৳)<br><br>Version 5.6 · Data stays on this device</div>
+  <div class="sidebottom"><button class="btn light theme-toggle" type="button" onclick="toggleTheme()" aria-label="Toggle dark mode" title="Toggle theme">🌙</button><br><br>BDT (৳)<br><br>Version 6.0 · Data stays on this device</div>
 </aside>
 <main class="main">
   <header class="topbar">
@@ -301,8 +302,8 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
     </div>
   </section>
 
-  <section class="section" id="sales"><div class="toolbar"><input id="salesSearch" placeholder="Search sales..." oninput="renderTransactions('sales')" aria-label="Search sales"><button class="btn" onclick="openSale()">＋ New sale</button></div><div class="card tablecard" style="margin:0"><div class="tablewrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Total</th><th>Paid</th><th>Due</th><th>Status</th></tr></thead><tbody id="salesRows"></tbody></table></div></div></section>
-  <section class="section" id="purchases"><div class="toolbar"><input id="purchaseSearch" placeholder="Search purchases..." oninput="renderTransactions('purchases')" aria-label="Search purchases"><button class="btn" onclick="openPurchase()">＋ New purchase</button></div><div class="card tablecard" style="margin:0"><div class="tablewrap"><table><thead><tr><th>Ref</th><th>Supplier</th><th>Date</th><th>Total</th><th>Paid</th><th>Due</th><th>Status</th></tr></thead><tbody id="purchaseRows"></tbody></table></div></div></section>
+  <section class="section" id="sales"><div class="toolbar"><input id="salesSearch" placeholder="Search sales..." oninput="renderTransactions('sales')" aria-label="Search sales"><button class="btn" onclick="openSale()">＋ New sale</button></div><div class="card tablecard" style="margin:0"><div class="tablewrap"><table><thead><tr><th>Invoice</th><th>Customer</th><th>Date</th><th>Total</th><th>Paid</th><th>Due</th><th>Status</th><th>Action</th></tr></thead><tbody id="salesRows"></tbody></table></div></div></section>
+  <section class="section" id="purchases"><div class="toolbar"><input id="purchaseSearch" placeholder="Search purchases..." oninput="renderTransactions('purchases')" aria-label="Search purchases"><button class="btn" onclick="openPurchase()">＋ New purchase</button></div><div class="card tablecard" style="margin:0"><div class="tablewrap"><table><thead><tr><th>Ref</th><th>Supplier</th><th>Date</th><th>Total</th><th>Paid</th><th>Due</th><th>Status</th><th>Action</th></tr></thead><tbody id="purchaseRows"></tbody></table></div></div></section>
   <section class="section" id="customers"><div class="toolbar"><input id="customerSearch" placeholder="Search customers..." oninput="renderPeople('customers')" aria-label="Search customers"><button class="btn" onclick="openPerson('customer')">＋ Add customer</button></div><div class="card tablecard" style="margin:0"><div class="tablewrap"><table><thead><tr><th>Customer</th><th>Phone</th><th>Address</th><th>Total due</th><th>Action</th></tr></thead><tbody id="customerRows"></tbody></table></div></div></section>
   <section class="section" id="suppliers"><div class="toolbar"><input id="supplierSearch" placeholder="Search suppliers..." oninput="renderPeople('suppliers')" aria-label="Search suppliers"><button class="btn" onclick="openPerson('supplier')">＋ Add supplier</button></div><div class="card tablecard" style="margin:0"><div class="tablewrap"><table><thead><tr><th>Supplier</th><th>Phone</th><th>Address</th><th>Payable</th><th>Action</th></tr></thead><tbody id="supplierRows"></tbody></table></div></div></section>
   <section class="section" id="expenses"><div class="toolbar"><button class="btn" onclick="openExpense()">＋ Add expense</button></div><div class="card tablecard" style="margin:0"><div class="tablewrap"><table><thead><tr><th>Expense</th><th>Category</th><th>Date</th><th>Amount</th></tr></thead><tbody id="expenseRows"></tbody></table></div></div></section>
@@ -321,6 +322,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 <div class="modalbg" id="modalbg" onclick="if(event.target===this)closeModal()"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalhead"><h3 id="modalTitle">New entry</h3><button class="close" onclick="closeModal()" aria-label="Close dialog">×</button></div><div id="modalContent"></div></div></div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="storage.js"></script>
 <script src="catalog.js"></script>
 <script>
 const money=n=>'৳ '+Number(n||0).toLocaleString('en-BD',{maximumFractionDigits:2});
@@ -338,11 +340,12 @@ function seedDB(){return{
  suppliers:[{id:1,name:'Transtec BD — Demo Supplier',phone:'',address:'Demo supplier record',due:0},{id:2,name:'Local Electrical Wholesale',phone:'',address:'Dhaka',due:0}],
  sales:[{id:1001,party:'Rahim Electric Store',date:today(),total:2850,paid:2000,due:850},{id:1002,party:'Sadia Enterprise',date:today(),total:1640,paid:1640,due:0}],
  purchases:[{id:2001,party:'Transtec BD — Demo Supplier',date:today(),total:12500,paid:10000,due:2500}],
- expenses:[{name:'Shop rent',cat:'Rent',date:today(),amount:8000},{name:'Transport',cat:'Delivery',date:today(),amount:450}]
+ expenses:[{name:'Shop rent',cat:'Rent',date:today(),amount:8000},{name:'Transport',cat:'Delivery',date:today(),amount:450}],
+ movements:[],returns:[],closings:[],collections:[],audit:[],supplierPayments:[]
 }}
 let db=seedDB(),hadSaved=false;
 try{const saved=localStorage.getItem('dokanKhataDemo');if(saved){const p=JSON.parse(saved);if(p&&typeof p==='object'){db=p;hadSaved=true}}}catch(e){}
-['products','customers','suppliers','sales','purchases','expenses'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
+['products','customers','suppliers','sales','purchases','expenses','movements','returns','closings','collections','audit','supplierPayments'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
 if(hadSaved&&db.catalogVersion!==CATALOG_VERSION){
  const catalog=window.TRANSTEC_CATALOG||[];
  if(db.products.length){
@@ -372,8 +375,8 @@ db.customers.forEach(s=>s.due=Number(s.due)||0);
 db.suppliers.forEach(s=>s.due=Number(s.due)||0);
 db.expenses.forEach(s=>s.amount=Number(s.amount)||0);
 
-function persist(){try{localStorage.setItem('dokanKhataDemo',JSON.stringify(db))}catch(e){setTimeout(()=>toast('Could not save! Storage full or blocked'),50)}}
-['products','customers','suppliers','sales','purchases','expenses'].forEach(k=>db[k]=db[k].filter(x=>x&&typeof x==='object'));
+function persist(){db.updatedAt=Date.now();try{localStorage.setItem('dokanKhataDemo',JSON.stringify(db))}catch(e){setTimeout(()=>toast(window.dkStore?'Local storage full — saved to device backup':'Could not save! Storage full or blocked'),50)}if(window.dkStore)window.dkStore.save(db)}
+['products','customers','suppliers','sales','purchases','expenses','movements','returns','closings','collections','audit','supplierPayments'].forEach(k=>db[k]=db[k].filter(x=>x&&typeof x==='object'));
 db.products.concat(db.customers,db.suppliers,db.sales,db.purchases).forEach(x=>x.id=Number(x.id)||uid());
 let page='dashboard';
 function go(p){
@@ -587,15 +590,15 @@ function completePOS(){
   if(paid<total&&!val('posCustomer').trim()){toast('Enter a customer name for a due sale');return}
   for(const l of cart){const p=db.products.find(x=>x.id===l.id);if(!p||p.stock<l.qty){toast('Insufficient stock for '+l.name);return}}
   const party=val('posCustomer').trim()||'Walk-in customer';
-  const sale={id:uid(),party,date:today(),total,paid:Math.min(paid,total),due:Math.max(0,total-paid),discount,items:cart.map(x=>({...x}))};
+  const sale={id:uid(),party,date:today(),total,paid:Math.min(paid,total),due:Math.max(0,total-paid),discount,method:(document.getElementById('paym')?.value)||'Cash',items:cart.map(x=>({...x}))};
   cart.forEach(l=>{const p=db.products.find(x=>x.id===l.id);if(p)p.stock-=l.qty});
   db.sales.unshift(sale);
   const c=db.customers.find(x=>x.name.toLowerCase()===party.toLowerCase());
   if(c)c.due+=sale.due;
   persist();
-  const receipt=`<!doctype html><html><head><meta charset="utf-8"><title>Receipt ${esc(sale.id)}</title><style>body{font:14px Arial;max-width:340px;margin:25px auto;color:#222}h2{text-align:center;margin-bottom:2px}p{text-align:center;color:#555;font-size:12px}table{width:100%;border-collapse:collapse}td{padding:7px 2px;border-bottom:1px dashed #ccc}.r{text-align:right}.total{font-weight:bold;font-size:17px}</style></head><body><h2>${esc(localStorage.getItem('dkShop')||'DOKAN KHATA')}</h2><p>Sales receipt · ${esc(sale.date)}<br>Invoice #${esc(sale.id)}<br>${esc(party)}</p><table>${sale.items.map(x=>`<tr><td>${esc(x.name)} × ${x.qty}</td><td class="r">${money(x.price*x.qty)}</td></tr>`).join('')}<tr><td>Subtotal</td><td class="r">${money(sub)}</td></tr><tr><td>Discount</td><td class="r">${money(discount)}</td></tr><tr class="total"><td>Total</td><td class="r">${money(total)}</td></tr><tr><td>Paid</td><td class="r">${money(sale.paid)}</td></tr><tr><td>Due</td><td class="r">${money(sale.due)}</td></tr><tr><td>Change</td><td class="r">${money(Math.max(0,paid-total))}</td></tr></table><p>Thank you for your business.</p><script>window.onload=()=>window.print()<\/script></body></html>`;
+  const receipt=window.receiptHTML?receiptHTML(sale):`<!doctype html><html><head><meta charset="utf-8"><title>Receipt ${esc(sale.id)}</title><style>body{font:14px Arial;max-width:340px;margin:25px auto;color:#222}h2{text-align:center;margin-bottom:2px}p{text-align:center;color:#555;font-size:12px}table{width:100%;border-collapse:collapse}td{padding:7px 2px;border-bottom:1px dashed #ccc}.r{text-align:right}.total{font-weight:bold;font-size:17px}</style></head><body><h2>${esc(localStorage.getItem('dkShop')||'DOKAN KHATA')}</h2><p>Sales receipt · ${esc(sale.date)}<br>Invoice #${esc(sale.id)}<br>${esc(party)}</p><table>${sale.items.map(x=>`<tr><td>${esc(x.name)} × ${x.qty}</td><td class="r">${money(x.price*x.qty)}</td></tr>`).join('')}<tr><td>Subtotal</td><td class="r">${money(sub)}</td></tr><tr><td>Discount</td><td class="r">${money(discount)}</td></tr><tr class="total"><td>Total</td><td class="r">${money(total)}</td></tr><tr><td>Paid</td><td class="r">${money(sale.paid)}</td></tr><tr><td>Due</td><td class="r">${money(sale.due)}</td></tr><tr><td>Change</td><td class="r">${money(Math.max(0,paid-total))}</td></tr></table><p>Thank you for your business.</p><script>window.onload=()=>window.print()<\/script></body></html>`;
   const w=window.Android?null:window.open('','_blank','width=420,height=650');
-  if(window.Android)Android.print(receipt.replace(/<script>.*<\\\/script>/,''));
+  if(window.Android)Android.print(receipt.replace(/<script[\s\S]*?<\/script>/gi,''));
   if(w){w.document.write(receipt);w.document.close()}
   else if(!window.Android)toast('Sale saved. Allow pop-ups to print the receipt.');
   cart=[];
@@ -623,6 +626,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.s
 <script src="fresh.js"></script>
 <script src="teal.js"></script>
 <script src="webai.js"></script>
+<script src="v6.js"></script>
 <script src="theme.js"></script>
 <script src="auth.js"></script>
 </body>

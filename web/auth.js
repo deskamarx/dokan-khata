@@ -17,7 +17,7 @@ if(!me){
 }
 const role=me.r,cashier=role==='cashier';
 document.body.classList.add('role-'+role);
-const blocked=role==='admin'?[]:role==='manager'?['startFresh','restore']:['startFresh','restore','save','editProduct','openProduct','del','openExpense','openPurchase','openSale','editPerson','addCat','settings','shopName'];
+const blocked=role==='admin'?[]:role==='manager'?['startFresh','restore','restoreDeviceBackup']:['startFresh','restore','restoreDeviceBackup','save','editProduct','openProduct','del','openExpense','openPurchase','openSale','editPerson','addCat','settings','shopName','returnSale','voidSale','editSale','openStorage','openAudit','openBarcode'];
 const no=()=>toast('Your role does not allow this · অনুমতি নেই');
 for(const n of blocked)if(window[n])window[n]=no;
 if(cashier){const g=go;window.go=p=>['dashboard','pos','sales','customers'].includes(p)?g(p):no()}
